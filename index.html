@@ -72,11 +72,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Plan Freelance KiCad</h1>
-                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                            10 SEMANAS
-                        </span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 font-mono">Dic 2026 → Mar 2027 · PCB 2/4 Capas · ESP32 + RS485</p>
+                    <p class="text-xs sm:text-sm text-slate-400 font-mono">Dic 2026 → Mar 2027 · 15h/sem (~150h) · ESP32 + RS485</p>
                 </div>
             </div>
 
@@ -88,7 +84,11 @@
                 </button>
                 <button onclick="switchTab('temario')" id="tab-temario" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap">
                     <i data-lucide="check-square" class="w-4 h-4"></i>
-                    <span>Temario y Checklist</span>
+                    <span>Checklist de Módulos</span>
+                </button>
+                <button onclick="switchTab('recursos')" id="tab-recursos" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Recursos</span>
                 </button>
                 <button onclick="switchTab('notas')" id="tab-notas" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap">
                     <i data-lucide="notebook-pen" class="w-4 h-4"></i>
@@ -156,38 +156,38 @@
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-mono text-emerald-400 font-semibold">BLOQUE 02</span>
                             <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Listo
+                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Cerrado
                             </span>
                         </div>
                         <div>
                             <h4 class="text-sm font-semibold text-white">Temario Maestro v2</h4>
-                            <p class="text-xs text-slate-400 mt-1">6 módulos guiados por proyecto integrador real.</p>
+                            <p class="text-xs text-slate-400 mt-1">Proyecto integrador ESP32-WROOM + RS485 en 4 capas.</p>
                         </div>
                     </div>
                     <!-- Bloque 3 -->
-                    <button onclick="switchTab('notas')" class="text-left rounded-xl bg-pcb-900 hover:bg-pcb-800/80 border border-pcb-700 hover:border-amber-500/40 p-4 flex flex-col justify-between gap-3 transition-colors">
-                        <div class="flex items-center justify-between w-full">
-                            <span class="text-xs font-mono text-amber-400 font-semibold">BLOQUE 03</span>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
-                                <i data-lucide="clock" class="w-3 h-3"></i> Pendiente
+                    <div class="rounded-xl bg-pcb-900 border border-emerald-500/40 p-4 flex flex-col justify-between gap-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-mono text-emerald-400 font-semibold">BLOQUE 03</span>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Cerrado
                             </span>
                         </div>
                         <div>
                             <h4 class="text-sm font-semibold text-white">Disponibilidad y Tiempos</h4>
-                            <p class="text-xs text-slate-400 mt-1">Definir horas semanales reales.</p>
+                            <p class="text-xs text-slate-400 mt-1">15 h/semana, piso mínimo 10 h, ~150 h totales.</p>
                         </div>
-                    </button>
+                    </div>
                     <!-- Bloque 4 -->
-                    <button onclick="switchTab('notas')" class="text-left rounded-xl bg-pcb-900 hover:bg-pcb-800/80 border border-pcb-700 hover:border-amber-500/40 p-4 flex flex-col justify-between gap-3 transition-colors">
+                    <button onclick="switchTab('recursos')" class="text-left rounded-xl bg-pcb-900 hover:bg-pcb-800/80 border border-cyan-500/40 p-4 flex flex-col justify-between gap-3 transition-colors">
                         <div class="flex items-center justify-between w-full">
-                            <span class="text-xs font-mono text-amber-400 font-semibold">BLOQUE 04</span>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
-                                <i data-lucide="clock" class="w-3 h-3"></i> Pendiente
+                            <span class="text-xs font-mono text-cyan-400 font-semibold">BLOQUE 04</span>
+                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full">
+                                <i data-lucide="loader" class="w-3 h-3"></i> En curso
                             </span>
                         </div>
                         <div>
                             <h4 class="text-sm font-semibold text-white">Modalidad y Recursos</h4>
-                            <p class="text-xs text-slate-400 mt-1">Autodidacta vs curso + links.</p>
+                            <p class="text-xs text-slate-400 mt-1">100% autodidacta · Ver pestaña Recursos.</p>
                         </div>
                     </button>
                     <!-- Bloque 5 -->
@@ -199,8 +199,8 @@
                             </span>
                         </div>
                         <div>
-                            <h4 class="text-sm font-semibold text-white">Ejecución y Portafolio</h4>
-                            <p class="text-xs text-slate-400 mt-1">Cronograma semana a semana.</p>
+                            <h4 class="text-sm font-semibold text-white">Plan Semana a Semana</h4>
+                            <p class="text-xs text-slate-400 mt-1">Ejecución y portafolio comercial.</p>
                         </div>
                     </button>
                 </div>
@@ -292,7 +292,58 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- PESTAÑA 3: NOTAS Y BLOQUES 3–5             -->
+        <!-- PESTAÑA 3: RECURSOS (NUEVA)                -->
+        <!-- ========================================== -->
+        <section id="view-recursos" class="tab-view hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 sm:p-6">
+                <div>
+                    <p class="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-1">Bloque 4 · 100% Autodidacta</p>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Recursos Principales por Módulo</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Links curados para no perder tiempo saltando de video en video. Podés agregar o eliminar los tuyos.</p>
+                </div>
+                <button onclick="resetResourcesToDefault()" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-pcb-800 hover:bg-pcb-700 px-3 py-2 rounded-lg border border-pcb-600 transition-colors shrink-0">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    Restaurar por defecto
+                </button>
+            </div>
+
+            <!-- Grid de tarjetas de recursos -->
+            <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <!-- Formulario para agregar recurso personalizado -->
+            <div class="rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 sm:p-6 space-y-4">
+                <div>
+                    <h3 class="text-base font-semibold text-white flex items-center gap-2">
+                        <i data-lucide="bookmark-plus" class="w-4 h-4 text-emerald-400"></i>
+                        Agregar Nuevo Recurso
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Se guarda automáticamente en este navegador.</p>
+                </div>
+                <form id="custom-resource-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="res-title" type="text" required placeholder="Título del recurso (ej. Datasheet ESP32-WROOM)" class="rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 px-3.5 py-2.5 outline-none transition-colors">
+                    <input id="res-url" type="url" required placeholder="https://..." class="rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 px-3.5 py-2.5 outline-none transition-colors">
+                    <select id="res-module" class="rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 px-3.5 py-2.5 outline-none transition-colors">
+                        <option value="Módulo 1">Módulo 1: KiCad y Librerías</option>
+                        <option value="Módulo 2">Módulo 2: Esquemático</option>
+                        <option value="Módulo 3">Módulo 3: Layout 4 capas</option>
+                        <option value="Módulo 4">Módulo 4: DFM / DFA</option>
+                        <option value="Módulo 5">Módulo 5: Firmware Bring-up</option>
+                        <option value="Módulo 6">Módulo 6: Portafolio / Comercial</option>
+                        <option value="General">General / Extra</option>
+                    </select>
+                    <input id="res-desc" type="text" placeholder="Descripción corta (qué sacar de acá)..." class="rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 px-3.5 py-2.5 outline-none transition-colors">
+                    <div class="sm:col-span-2 flex justify-end">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-pcb-950 font-semibold text-sm flex items-center gap-2 transition-colors">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Guardar Recurso
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PESTAÑA 4: NOTAS Y BLOQUES 3–5             -->
         <!-- ========================================== -->
         <section id="view-notas" class="tab-view hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -384,7 +435,7 @@
             {
                 id: 'm1',
                 title: 'Módulo 1: KiCad y Librerías',
-                weeks: 'Semanas 1–2',
+                weeks: 'Semanas 1–2 · ~25 h',
                 accent: 'emerald',
                 tasks: [
                     { id: 'm1_t1', text: 'Entorno y atajos de KiCad 8/9' },
@@ -397,7 +448,7 @@
             {
                 id: 'm2',
                 title: 'Módulo 2: Esquemático Profesional del Proyecto',
-                weeks: 'Semanas 2–3',
+                weeks: 'Semanas 2–3 · ~25 h',
                 accent: 'emerald',
                 tasks: [
                     { id: 'm2_t1', text: 'Hojas jerárquicas (Fuente, ESP32, RS485/Borneras)' },
@@ -410,7 +461,7 @@
             {
                 id: 'm3',
                 title: 'Módulo 3: Layout 2 y 4 capas + Mecánica mínima',
-                weeks: 'Semanas 4–5',
+                weeks: 'Semanas 4–5 · ~35 h',
                 accent: 'cyan',
                 tasks: [
                     { id: 'm3_t1', text: 'Net Classes (anchos de pista, clearance, vías)' },
@@ -424,7 +475,7 @@
             {
                 id: 'm4',
                 title: 'Módulo 4: DFM / DFA y Pedido Real',
-                weeks: 'Semana 6',
+                weeks: 'Semana 6 · ~15 h',
                 accent: 'amber',
                 tasks: [
                     { id: 'm4_t1', text: 'Adaptar reglas a JLCPCB o PCBWay' },
@@ -436,7 +487,7 @@
             {
                 id: 'm5',
                 title: 'Módulo 5: Firmware de Bring-up y Validación',
-                weeks: 'Semanas 7–9',
+                weeks: 'Semanas 7–9 · ~30 h',
                 accent: 'cyan',
                 tasks: [
                     { id: 'm5_t1', text: 'Preparar código mínimo en C (PlatformIO) mientras viaja la placa' },
@@ -449,7 +500,7 @@
             {
                 id: 'm6',
                 title: 'Módulo 6: Portafolio y Captación de Clientes',
-                weeks: 'Semanas 9–10',
+                weeks: 'Semanas 9–10 · ~20 h',
                 accent: 'emerald',
                 tasks: [
                     { id: 'm6_t1', text: 'GitHub prolijo con README, diagrama de bloques, esquema PDF y renders 3D' },
@@ -461,13 +512,76 @@
             }
         ];
 
+        // ==========================================
+        // RECURSOS PRECARGADOS (BLOQUE 4)
+        // ==========================================
+        const DEFAULT_RESOURCES = [
+            {
+                id: 'res_d1',
+                module: 'Módulo 1',
+                title: 'DigiKey – "Getting Started with KiCad"',
+                url: 'https://www.youtube.com/playlist?list=PLEBQazB0HUyR24MSWuPuN2lR1m1S6z7P2',
+                desc: 'Entorno, atajos, creación de símbolos, footprints IPC y modelos 3D.',
+                isDefault: true
+            },
+            {
+                id: 'res_d1b',
+                module: 'Módulo 1',
+                title: 'Documentación oficial de KiCad 8/9',
+                url: 'https://docs.kicad.org/',
+                desc: 'Referencia oficial para atajos, editor de librerías y reglas de diseño.',
+                isDefault: true
+            },
+            {
+                id: 'res_d2',
+                module: 'Módulo 2',
+                title: "Phil's Lab (YouTube) – ESP32 / STM32 Hardware Design",
+                url: 'https://www.youtube.com/@PhilsLab',
+                desc: 'Hojas jerárquicas, fuente buck, protecciones (PTC/TVS), reset/boot y keep-out RF.',
+                isDefault: true
+            },
+            {
+                id: 'res_d3',
+                module: 'Módulo 3',
+                title: 'Robert Feranec / Fedevel (YouTube)',
+                url: 'https://www.youtube.com/@RobertFeranec',
+                desc: 'Stackup de 4 capas, Net Classes, pares diferenciales (USB/RS485) y planos GND.',
+                isDefault: true
+            },
+            {
+                id: 'res_d4',
+                module: 'Módulo 4',
+                title: 'Guías oficiales de JLCPCB',
+                url: 'https://jlcpcb.com/help/catalog/1-pcb-design',
+                desc: 'Reglas de diseño, piezas Basic vs Extended y exportación de Gerber/BOM/CPL sin errores.',
+                isDefault: true
+            },
+            {
+                id: 'res_d5',
+                module: 'Módulo 5',
+                title: 'Documentación de PlatformIO / Espressif ESP-IDF',
+                url: 'https://docs.platformio.org/en/latest/platforms/espressif32.html',
+                desc: 'Código mínimo en C para probar fuente, LEDs, E/S y RS485.',
+                isDefault: true
+            },
+            {
+                id: 'res_d6',
+                module: 'Módulo 6',
+                title: 'r/PrintedCircuitBoard (Reddit)',
+                url: 'https://www.reddit.com/r/PrintedCircuitBoard/',
+                desc: 'Revisión gratuita de tu esquemático y PCB antes de mandar a fabricar + feedback para portafolio.',
+                isDefault: true
+            }
+        ];
+
         const STORAGE_KEY = 'kicad_freelance_plan_v1';
 
         let state = {
             checked: {},       // { taskId: true/false }
             collapsed: {},     // { moduleId: true/false }
             notes: { b3: '', b4: '', b5: '' },
-            customTasks: []    // [{ id, text, done }]
+            customTasks: [],   // [{ id, text, done }]
+            resources: null    // null -> cargar DEFAULT_RESOURCES
         };
 
         // Cargar estado desde localStorage
@@ -480,11 +594,15 @@
                         checked: parsed.checked || {},
                         collapsed: parsed.collapsed || {},
                         notes: { b3: '', b4: '', b5: '', ...(parsed.notes || {}) },
-                        customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : []
+                        customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : [],
+                        resources: Array.isArray(parsed.resources) ? parsed.resources : [...DEFAULT_RESOURCES]
                     };
+                } else {
+                    state.resources = [...DEFAULT_RESOURCES];
                 }
             } catch (e) {
                 console.error('Error cargando localStorage:', e);
+                state.resources = [...DEFAULT_RESOURCES];
             }
         }
 
@@ -598,77 +716,77 @@
             document.getElementById('global-count').textContent = `(${done} / ${total} tareas completadas)`;
             document.getElementById('global-bar').style.width = pct + '%';
         }
+        // Renderizar tarjetas de recursos (Pestaña 3)
+        function renderResources() {
+            const grid = document.getElementById('resources-grid');
+            grid.innerHTML = '';
 
-        // Notas (Bloques 3–5)
-        function initNotes() {
-            const map = { 'note-b3': 'b3', 'note-b4': 'b4', 'note-b5': 'b5' };
-            Object.entries(map).forEach(([elId, key]) => {
-                const el = document.getElementById(elId);
-                el.value = state.notes[key] || '';
-                el.addEventListener('input', () => {
-                    state.notes[key] = el.value;
-                    saveState();
-                });
+            const items = state.resources || [];
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="md:col-span-2 text-center py-10 text-sm text-slate-500 border border-dashed border-pcb-700 rounded-2xl">No hay recursos cargados. Podés agregar uno abajo o hacer clic en "Restaurar por defecto".</div>`;
+                return;
+            }
+
+            items.forEach(res => {
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-pcb-900/90 border border-pcb-700/80 hover:border-emerald-500/40 p-5 flex flex-col justify-between gap-4 transition-colors';
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">${escapeHtml(res.module)}</span>
+                            <button onclick="deleteResource('${res.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" title="Eliminar recurso">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-semibold text-white leading-snug">${escapeHtml(res.title)}</h3>
+                        ${res.desc ? `<p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(res.desc)}</p>` : ''}
+                    </div>
+                    <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-pcb-800 hover:bg-emerald-500/15 text-emerald-400 border border-pcb-700 hover:border-emerald-500/40 text-xs sm:text-sm font-medium transition-colors">
+                        <span>Abrir enlace</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                `;
+                grid.appendChild(card);
             });
-        }
-
-        // Tareas personalizadas
-        function renderCustomTasks() {
-            const list = document.getElementById('custom-tasks-list');
-            const empty = document.getElementById('custom-tasks-empty');
-            list.innerHTML = '';
-
-            if (state.customTasks.length === 0) {
-                empty.classList.remove('hidden');
-            } else {
-                empty.classList.add('hidden');
-                state.customTasks.forEach(task => {
-                    const li = document.createElement('li');
-                    li.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-pcb-950/70 border border-pcb-800 hover:border-pcb-700 transition-colors';
-                    li.innerHTML = `
-                        <label class="flex items-start gap-2.5 flex-1 cursor-pointer min-w-0">
-                            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleCustomTask('${task.id}')" class="task-check mt-0.5 w-4 h-4 rounded accent-emerald-500 cursor-pointer shrink-0">
-                            <span class="text-sm text-slate-200 break-words">${escapeHtml(task.text)}</span>
-                        </label>
-                        <button onclick="deleteCustomTask('${task.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors shrink-0" title="Eliminar tarea">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    `;
-                    list.appendChild(li);
-                });
-            }
             lucide.createIcons();
-            updateGlobalProgress();
         }
 
-        function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-        }
-
-        function toggleCustomTask(id) {
-            const t = state.customTasks.find(item => item.id === id);
-            if (t) {
-                t.done = !t.done;
-                saveState();
-                renderCustomTasks();
-            }
-        }
-
-        function deleteCustomTask(id) {
-            state.customTasks = state.customTasks.filter(item => item.id !== id);
+        function deleteResource(id) {
+            state.resources = (state.resources || []).filter(r => r.id !== id);
             saveState();
-            renderCustomTasks();
+            renderResources();
         }
 
-        document.getElementById('custom-task-form').addEventListener('submit', e => {
+        function resetResourcesToDefault() {
+            state.resources = [...DEFAULT_RESOURCES];
+            saveState();
+            renderResources();
+        }
+
+        document.getElementById('custom-resource-form').addEventListener('submit', e => {
             e.preventDefault();
-            const input = document.getElementById('custom-task-input');
-            const text = input.value.trim();
-            if (!text) return;
-            state.customTasks.unshift({ id: 'ct_' + Date.now(), text, done: false });
-            input.value = '';
+            const titleEl = document.getElementById('res-title');
+            const urlEl = document.getElementById('res-url');
+            const modEl = document.getElementById('res-module');
+            const descEl = document.getElementById('res-desc');
+
+            const title = titleEl.value.trim();
+            const url = urlEl.value.trim();
+            if (!title || !url) return;
+
+            state.resources.push({
+                id: 'res_' + Date.now(),
+                module: modEl.value,
+                title,
+                url,
+                desc: descEl.value.trim(),
+                isDefault: false
+            });
+            titleEl.value = '';
+            urlEl.value = '';
+            descEl.value = '';
             saveState();
-            renderCustomTasks();
+            renderResources();
         });
 
         // Modal de reinicio
@@ -695,6 +813,7 @@
         loadState();
         switchTab('dashboard');
         renderModules();
+        renderResources();
         initNotes();
         renderCustomTasks();
     </script>
