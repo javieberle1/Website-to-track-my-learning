@@ -92,7 +92,7 @@
                 </button>
                 <button onclick="switchTab('notas')" id="tab-notas" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap">
                     <i data-lucide="notebook-pen" class="w-4 h-4"></i>
-                    <span>Notas y Bloques 3–5</span>
+                    <span>Notas y Tareas</span>
                 </button>
             </nav>
         </div>
@@ -131,107 +131,66 @@
                 </div>
             </div>
 
-            <!-- Estado de los 5 Bloques de Organización -->
-            <div>
-                <h3 class="text-sm font-mono uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
-                    <i data-lucide="layers" class="w-4 h-4 text-emerald-400"></i>
-                    Estado de los 5 Bloques de Organización
-                </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                    <!-- Bloque 1 -->
-                    <div class="rounded-xl bg-pcb-900 border border-emerald-500/40 p-4 flex flex-col justify-between gap-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-mono text-emerald-400 font-semibold">BLOQUE 01</span>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Listo
-                            </span>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-semibold text-white">Objetivo y Nicho</h4>
-                            <p class="text-xs text-slate-400 mt-1">Híbrido IoT + Control simple. Meta marzo 2027.</p>
-                        </div>
-                    </div>
-                    <!-- Bloque 2 -->
-                    <div class="rounded-xl bg-pcb-900 border border-emerald-500/40 p-4 flex flex-col justify-between gap-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-mono text-emerald-400 font-semibold">BLOQUE 02</span>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Cerrado
-                            </span>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-semibold text-white">Temario Maestro v2</h4>
-                            <p class="text-xs text-slate-400 mt-1">Proyecto integrador ESP32-WROOM + RS485 en 4 capas.</p>
-                        </div>
-                    </div>
-                    <!-- Bloque 3 -->
-                    <div class="rounded-xl bg-pcb-900 border border-emerald-500/40 p-4 flex flex-col justify-between gap-3">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-mono text-emerald-400 font-semibold">BLOQUE 03</span>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                                <i data-lucide="check-circle-2" class="w-3 h-3"></i> Cerrado
-                            </span>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-semibold text-white">Disponibilidad y Tiempos</h4>
-                            <p class="text-xs text-slate-400 mt-1">15 h/semana, piso mínimo 10 h, ~150 h totales.</p>
-                        </div>
-                    </div>
-                    <!-- Bloque 4 -->
-                    <button onclick="switchTab('recursos')" class="text-left rounded-xl bg-pcb-900 hover:bg-pcb-800/80 border border-cyan-500/40 p-4 flex flex-col justify-between gap-3 transition-colors">
-                        <div class="flex items-center justify-between w-full">
-                            <span class="text-xs font-mono text-cyan-400 font-semibold">BLOQUE 04</span>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded-full">
-                                <i data-lucide="loader" class="w-3 h-3"></i> En curso
-                            </span>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-semibold text-white">Modalidad y Recursos</h4>
-                            <p class="text-xs text-slate-400 mt-1">100% autodidacta · Ver pestaña Recursos.</p>
-                        </div>
-                    </button>
-                    <!-- Bloque 5 -->
-                    <button onclick="switchTab('notas')" class="text-left rounded-xl bg-pcb-900 hover:bg-pcb-800/80 border border-pcb-700 hover:border-amber-500/40 p-4 flex flex-col justify-between gap-3 transition-colors">
-                        <div class="flex items-center justify-between w-full">
-                            <span class="text-xs font-mono text-amber-400 font-semibold">BLOQUE 05</span>
-                            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full">
-                                <i data-lucide="clock" class="w-3 h-3"></i> Pendiente
-                            </span>
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-semibold text-white">Plan Semana a Semana</h4>
-                            <p class="text-xs text-slate-400 mt-1">Ejecución y portafolio comercial.</p>
-                        </div>
-                    </button>
+            <!-- Plan de Ejecución Semana a Semana (10 Semanas) -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h3 class="text-sm font-mono uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                        Plan de Ejecución Semana a Semana (10 Semanas)
+                    </h3>
+                    <span id="weeks-summary-badge" class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 bg-pcb-900 px-3 py-1 rounded-full border border-pcb-700">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+                        0 / 10 semanas completadas
+                    </span>
                 </div>
+                <div id="weeks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
             </div>
 
-            <!-- Resumen rápido del Bloque 1 -->
+            <!-- Resumen Ejecutivo Mejorado -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <div class="lg:col-span-2 rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 sm:p-6 space-y-4">
                     <div class="flex items-center justify-between border-b border-pcb-700/60 pb-3">
                         <h3 class="text-base font-semibold text-white flex items-center gap-2">
                             <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i>
-                            Resumen Bloque 1 (Cerrado)
+                            Resumen Ejecutivo
                         </h3>
-                        <span class="text-xs font-mono text-slate-400">Definición estratégica</span>
+                        <span class="text-xs font-mono text-slate-400">Hoja de ruta · Freelance PCB</span>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
                         <div class="bg-pcb-950/60 rounded-xl p-3.5 border border-pcb-800">
-                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1">Meta Temporal</span>
-                            <p class="text-white font-medium">Marzo 2027 (~10 semanas)</p>
+                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1 flex items-center gap-1.5">
+                                <i data-lucide="clock" class="w-3 h-3 text-emerald-400"></i>
+                                Meta Temporal
+                            </span>
+                            <p class="text-white font-medium">Marzo 2027 · 10 semanas</p>
                         </div>
                         <div class="bg-pcb-950/60 rounded-xl p-3.5 border border-pcb-800">
-                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1">Base de Partida</span>
-                            <p class="text-white font-medium">Info 2 (C, Python intermedio, ESP32)</p>
+                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1 flex items-center gap-1.5">
+                                <i data-lucide="gauge" class="w-3 h-3 text-cyan-400"></i>
+                                Dedicación
+                            </span>
+                            <p class="text-white font-medium">15 h/sem · ~150 h totales · piso 10 h</p>
                         </div>
                         <div class="bg-pcb-950/60 rounded-xl p-3.5 border border-pcb-800">
-                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1">Nicho Elegido</span>
-                            <p class="text-emerald-400 font-medium">Opción C: Híbrido (IoT + Control simple)</p>
+                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1 flex items-center gap-1.5">
+                                <i data-lucide="cpu" class="w-3 h-3 text-amber-400"></i>
+                                Proyecto Integrador
+                            </span>
+                            <p class="text-emerald-400 font-medium">PCB 4 capas: ESP32-WROOM + fuente buck + RS485</p>
                         </div>
                         <div class="bg-pcb-950/60 rounded-xl p-3.5 border border-pcb-800">
-                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1">Alcance de Entrega</span>
-                            <p class="text-white font-medium">Solo PCB + firmware básico de prueba</p>
+                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1 flex items-center gap-1.5">
+                                <i data-lucide="graduation-cap" class="w-3 h-3 text-emerald-400"></i>
+                                Base y Modalidad
+                            </span>
+                            <p class="text-white font-medium">Info 2 (C, Python, ESP32) · 100% autodidacta</p>
+                        </div>
+                        <div class="sm:col-span-2 bg-pcb-950/60 rounded-xl p-3.5 border border-emerald-500/20">
+                            <span class="text-[11px] font-mono text-emerald-400 uppercase block mb-1 flex items-center gap-1.5">
+                                <i data-lucide="package-check" class="w-3 h-3"></i>
+                                Alcance de Entrega
+                            </span>
+                            <p class="text-slate-200 font-medium">Solo PCB (Gerber, BOM, CPL para JLCPCB) + firmware básico de prueba (bring-up)</p>
                         </div>
                     </div>
                 </div>
@@ -574,10 +533,97 @@
             }
         ];
 
+        // ==========================================
+        // PLAN DE EJECUCIÓN SEMANA A SEMANA (10 SEM)
+        // ==========================================
+        const WEEKLY_PLAN = [
+            {
+                id: 'w1',
+                week: 'Semana 1',
+                module: 'Módulo 1',
+                hours: '~12 h',
+                goal: 'Instalar/configurar KiCad 8/9, practicar atajos y listar los componentes exactos del proyecto (ESP32-WROOM, regulador buck, USB-C, RS485, protecciones) verificando stock en LCSC.',
+                critical: false
+            },
+            {
+                id: 'w2',
+                week: 'Semana 2',
+                module: 'Módulo 1 + 2',
+                hours: '~15 h',
+                goal: 'Crear símbolos, footprints IPC y vincular modelos 3D faltantes. Arrancar el esquemático jerárquico (hoja de Fuente y Protecciones).',
+                critical: false
+            },
+            {
+                id: 'w3',
+                week: 'Semana 3',
+                module: 'Módulo 2',
+                hours: '~15 h',
+                goal: 'Terminar el esquemático (ESP32-WROOM, USB-UART y RS485/borneras), documentar valores/números de parte y dejar el ERC sin errores.',
+                critical: false
+            },
+            {
+                id: 'w4',
+                week: 'Semana 4',
+                module: 'Módulo 3',
+                hours: '~18 h',
+                goal: 'Definir Net Classes y stackup de 4 capas (Señal / GND / Alimentación / Señal), importar contorno .dxf, hacer placement y arrancar enrutamiento crítico (USB, RS485, fuente y keep-out RF).',
+                critical: false
+            },
+            {
+                id: 'w5',
+                week: 'Semana 5',
+                module: 'Módulo 3',
+                hours: '~17 h',
+                goal: 'Terminar todo el enrutamiento, planos de masa continuos, thermal vias, exportar .step para chequear colisiones y dejar el DRC en cero. (Opcional: subir capturas a r/PrintedCircuitBoard).',
+                critical: false
+            },
+            {
+                id: 'w6',
+                week: 'Semana 6',
+                module: 'Módulo 4',
+                hours: '~15 h',
+                goal: 'Adaptar reglas a JLCPCB, generar y revisar Gerber, Drill, BOM y CPL, corregir rotaciones y mandar a fabricar la placa real.',
+                critical: true
+            },
+            {
+                id: 'w7',
+                week: 'Semana 7',
+                module: 'Módulo 5',
+                hours: '~15 h',
+                goal: 'Mientras viaja la placa: armar el proyecto en PlatformIO (C) con el código base de prueba (LED de estado, lectura de E/S, UART y transceptor RS485).',
+                critical: false
+            },
+            {
+                id: 'w8',
+                week: 'Semana 8',
+                module: 'Módulo 5 + 6',
+                hours: '~15 h',
+                goal: 'Seguir con el firmware y adelantar la estructura del repositorio de GitHub (README.md, diagrama de bloques, esquemático en PDF y renders 3D).',
+                critical: false
+            },
+            {
+                id: 'w9',
+                week: 'Semana 9',
+                module: 'Módulo 5',
+                hours: '~15 h',
+                goal: 'Al recibir la placa: inspección visual, medir tensiones, flashear el firmware de bring-up, validar todo y sacar fotos/video corto andando.',
+                critical: false
+            },
+            {
+                id: 'w10',
+                week: 'Semana 10',
+                module: 'Módulo 6',
+                hours: '~13 h',
+                goal: 'Subir fotos/video al README.md de GitHub, crear perfiles en Upwork / Workana / Fiverr, publicar los 3 servicios y armar tabla base de cotización.',
+                critical: false
+            }
+        ];
+
         const STORAGE_KEY = 'kicad_freelance_plan_v1';
 
         let state = {
             checked: {},       // { taskId: true/false }
+            completedWeeks: {},// { w1: true/false }
             collapsed: {},     // { moduleId: true/false }
             notes: { b3: '', b4: '', b5: '' },
             customTasks: [],   // [{ id, text, done }]
@@ -592,6 +638,7 @@
                     const parsed = JSON.parse(raw);
                     state = {
                         checked: parsed.checked || {},
+                        completedWeeks: parsed.completedWeeks || {},
                         collapsed: parsed.collapsed || {},
                         notes: { b3: '', b4: '', b5: '', ...(parsed.notes || {}) },
                         customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : [],
@@ -626,6 +673,72 @@
             const active = document.getElementById('tab-' + tabName);
             active.classList.remove('text-slate-400', 'hover:text-white');
             active.classList.add('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
+        }
+
+        // Renderizar las 10 semanas del Plan de Ejecución
+        function renderWeeks() {
+            const grid = document.getElementById('weeks-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            let doneCount = 0;
+            WEEKLY_PLAN.forEach(item => {
+                const isDone = !!state.completedWeeks[item.id];
+                if (isDone) doneCount++;
+
+                const card = document.createElement('div');
+                let borderClasses = 'border-pcb-700/80 hover:border-emerald-500/40';
+                let bgClasses = 'bg-pcb-900/90';
+
+                if (isDone) {
+                    borderClasses = 'border-emerald-500/50';
+                    bgClasses = 'bg-emerald-950/20';
+                } else if (item.critical) {
+                    borderClasses = 'border-amber-500/60 hover:border-amber-400';
+                    bgClasses = 'bg-gradient-to-br from-amber-950/25 via-pcb-900 to-pcb-900';
+                }
+
+                card.className = `rounded-2xl ${bgClasses} border ${borderClasses} p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all`;
+
+                const weekBadgeClass = item.critical
+                    ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+                    : isDone
+                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                        : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+
+                card.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${weekBadgeClass}">${item.week}</span>
+                                <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">${item.module}</span>
+                                ${item.critical ? `<span class="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-pcb-950 font-bold"><i data-lucide="flame" class="w-3 h-3"></i> Hito crítico: Pedido real en JLCPCB</span>` : ''}
+                            </div>
+                            <span class="text-[11px] font-mono text-slate-400">${item.hours}</span>
+                        </div>
+                        <p class="text-xs sm:text-sm leading-relaxed ${isDone ? 'text-slate-400 line-through' : 'text-slate-200'}">${item.goal}</p>
+                    </div>
+                    <div class="flex items-center justify-end pt-1 border-t border-pcb-700/50">
+                        <button type="button" onclick="toggleWeek('${item.id}')" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors ${isDone ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25' : 'bg-pcb-800 text-slate-300 border-pcb-700 hover:text-white hover:border-emerald-500/40'}">
+                            <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
+                            <span>${isDone ? 'Semana completada' : 'Marcar como completada'}</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            const badge = document.getElementById('weeks-summary-badge');
+            if (badge) {
+                badge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> ${doneCount} / ${WEEKLY_PLAN.length} semanas completadas`;
+            }
+            lucide.createIcons();
+        }
+
+        function toggleWeek(weekId) {
+            state.completedWeeks[weekId] = !state.completedWeeks[weekId];
+            saveState();
+            renderWeeks();
         }
 
         // Renderizar los 6 módulos del Temario
@@ -802,8 +915,10 @@
         }
         function confirmReset() {
             state.checked = {};
+            state.completedWeeks = {};
             state.customTasks = [];
             saveState();
+            renderWeeks();
             renderModules();
             renderCustomTasks();
             closeResetModal();
@@ -812,6 +927,7 @@
         // Inicialización
         loadState();
         switchTab('dashboard');
+        renderWeeks();
         renderModules();
         renderResources();
         initNotes();
