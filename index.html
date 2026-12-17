@@ -3,15 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plan Freelance KiCad | Dashboard 10 Semanas</title>
-    <!-- Tailwind CSS -->
+    <title>Plan Freelance KiCad · 10 Semanas</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuente Inter y JetBrains Mono para estética técnica -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -19,916 +15,801 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        pcb: {
-                            950: '#060c0a',
-                            900: '#0b1411',
-                            800: '#11201b',
-                            700: '#1a332b',
-                            600: '#24473b',
-                            500: '#10b981', // Verde PCB / Esmeralda
-                            400: '#34d399',
-                        },
-                        copper: '#f59e0b', // Ámbar / Cobre
-                        silk: '#e2e8f0',
+                        mono: ['JetBrains Mono', 'monospace']
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Fondo sutil estilo máscara de soldadura / grilla PCB */
-        .pcb-grid {
-            background-color: #060c0a;
-            background-image:
-                radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px),
-                linear-gradient(to right, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
-            background-size: 24px 24px, 48px 48px, 48px 48px;
+        body {
+            background-color: #090d11;
+            background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: #e5e7eb;
         }
-        /* Scrollbar discreta */
+        /* Scrollbar sutil */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0b1411; }
-        ::-webkit-scrollbar-thumb { background: #1a332b; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #24473b; }
-        /* Transición suave para checkboxes */
-        .task-check:checked + span {
-            text-decoration: line-through;
-            color: #64748b;
-        }
+        ::-webkit-scrollbar-track { background: #0d1117; }
+        ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #374151; }
     </style>
 </head>
-<body class="pcb-grid text-slate-200 font-sans min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
-    <!-- Header Principal -->
-    <header class="sticky top-0 z-30 border-b border-pcb-700/80 bg-pcb-950/85 backdrop-blur-md">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <!-- Header y Navegación Principal -->
+    <header class="sticky top-0 z-30 border-b border-emerald-500/15 bg-[#090d11]/90 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-950/50">
-                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                    </svg>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Plan Freelance KiCad</h1>
-                    <p class="text-xs sm:text-sm text-slate-400 font-mono">Dic 2026 → Mar 2027 · 15h/sem (~150h) · ESP32 + RS485</p>
+                    <h1 class="text-lg font-bold tracking-tight text-white leading-tight">Plan Freelance KiCad</h1>
+                    <p class="text-xs font-mono text-emerald-400/90">Meta: Marzo 2027 · 10 Semanas · ESP32-WROOM + RS485</p>
                 </div>
             </div>
 
-            <!-- Navegación por pestañas -->
-            <nav class="flex items-center gap-1 bg-pcb-900 p-1 rounded-xl border border-pcb-700/70 overflow-x-auto">
-                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap">
-                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                    <span>Resumen</span>
+            <!-- Pestañas -->
+            <nav class="flex flex-wrap gap-1.5" aria-label="Secciones del plan">
+                <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
+                    Resumen
                 </button>
-                <button onclick="switchTab('temario')" id="tab-temario" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap">
-                    <i data-lucide="check-square" class="w-4 h-4"></i>
-                    <span>Checklist de Módulos</span>
+                <button data-tab="modules" onclick="switchTab('modules')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
+                    Módulos (Teoría)
                 </button>
-                <button onclick="switchTab('recursos')" id="tab-recursos" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap">
-                    <i data-lucide="book-open" class="w-4 h-4"></i>
-                    <span>Recursos</span>
+                <button data-tab="project" onclick="switchTab('project')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
+                    Proyecto
                 </button>
-                <button onclick="switchTab('notas')" id="tab-notas" class="tab-btn flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap">
-                    <i data-lucide="notebook-pen" class="w-4 h-4"></i>
-                    <span>Notas y Tareas</span>
+                <button data-tab="resources" onclick="switchTab('resources')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
+                    Recursos
+                </button>
+                <button data-tab="notes" onclick="switchTab('notes')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
+                    Notas y Tareas
                 </button>
             </nav>
         </div>
     </header>
 
     <!-- Contenedor Principal -->
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-        <!-- ========================================== -->
-        <!-- PESTAÑA 1: RESUMEN / DASHBOARD             -->
-        <!-- ========================================== -->
-        <section id="view-dashboard" class="tab-view space-y-6">
-            <!-- Hero de Progreso Global -->
-            <div class="rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 sm:p-7 shadow-xl">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
-                    <div>
-                        <p class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-1">Progreso Global del Plan</p>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-baseline gap-2">
-                            <span id="global-percent">0%</span>
-                            <span class="text-sm font-normal text-slate-400 font-mono" id="global-count">(0 / 0 tareas completadas)</span>
-                        </h2>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="inline-flex items-center gap-1.5 text-xs text-slate-400 bg-pcb-800 px-3 py-1.5 rounded-lg border border-pcb-700">
-                            <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-emerald-400"></i>
-                            Guardado automático local
-                        </span>
-                        <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 text-xs font-medium text-rose-400 hover:text-rose-300 bg-rose-500/10 hover:bg-rose-500/20 px-3 py-1.5 rounded-lg border border-rose-500/20 transition-colors">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                            Reiniciar
-                        </button>
+        <!-- Barra de Progreso Global (visible en todas las pestañas) -->
+        <section class="rounded-2xl border border-emerald-500/20 bg-[#0d1318]/90 p-5 shadow-lg">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-3">
+                <div>
+                    <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-1">Progreso global del plan</p>
+                    <div class="flex items-baseline gap-2.5">
+                        <span id="global-percent" class="text-3xl font-bold text-white font-mono">0%</span>
+                        <span id="global-counts" class="text-xs sm:text-sm text-gray-400 font-mono">(0 / 0 ítems completados)</span>
                     </div>
                 </div>
-                <div class="w-full h-3.5 bg-pcb-950 rounded-full overflow-hidden border border-pcb-700/60">
-                    <div id="global-bar" class="h-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-cyan-400 rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
-                </div>
-            </div>
-
-            <!-- Plan de Ejecución Semana a Semana (10 Semanas) -->
-            <div class="space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 class="text-sm font-mono uppercase tracking-wider text-emerald-400 flex items-center gap-2">
-                        <i data-lucide="calendar-days" class="w-4 h-4"></i>
-                        Plan de Ejecución Semana a Semana (10 Semanas)
-                    </h3>
-                    <span id="weeks-summary-badge" class="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 bg-pcb-900 px-3 py-1 rounded-full border border-pcb-700">
-                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
-                        0 / 10 semanas completadas
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        Guardado local automático
                     </span>
-                </div>
-                <div id="weeks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
-            </div>
-
-            <!-- Resumen Ejecutivo Mejorado -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div class="lg:col-span-2 rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 sm:p-6 space-y-4">
-                    <div class="flex items-center justify-between border-b border-pcb-700/60 pb-3">
-                        <h3 class="text-base font-semibold text-white flex items-center gap-2">
-                            <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i>
-                            Resumen Ejecutivo
-                        </h3>
-                        <span class="text-xs font-mono text-slate-400">Hoja de ruta · Freelance PCB</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
-                        <div class="bg-pcb-950/60 rounded-xl p-3.5 border border-pcb-800">
-                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1 flex items-center gap-1.5">
-                                <i data-lucide="clock" class="w-3 h-3 text-emerald-400"></i>
-                                Meta Temporal
-                            </span>
-                            <p class="text-white font-medium">Marzo 2027 · 10 semanas</p>
-                        </div>
-                        <div class="bg-pcb-950/60 rounded-xl p-3.5 border border-pcb-800">
-                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1 flex items-center gap-1.5">
-                                <i data-lucide="gauge" class="w-3 h-3 text-cyan-400"></i>
-                                Dedicación
-                            </span>
-                            <p class="text-white font-medium">15 h/sem · ~150 h totales · piso 10 h</p>
-                        </div>
-                        <div class="bg-pcb-950/60 rounded-xl p-3.5 border border-pcb-800">
-                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1 flex items-center gap-1.5">
-                                <i data-lucide="cpu" class="w-3 h-3 text-amber-400"></i>
-                                Proyecto Integrador
-                            </span>
-                            <p class="text-emerald-400 font-medium">PCB 4 capas: ESP32-WROOM + fuente buck + RS485</p>
-                        </div>
-                        <div class="bg-pcb-950/60 rounded-xl p-3.5 border border-pcb-800">
-                            <span class="text-[11px] font-mono text-slate-400 uppercase block mb-1 flex items-center gap-1.5">
-                                <i data-lucide="graduation-cap" class="w-3 h-3 text-emerald-400"></i>
-                                Base y Modalidad
-                            </span>
-                            <p class="text-white font-medium">Info 2 (C, Python, ESP32) · 100% autodidacta</p>
-                        </div>
-                        <div class="sm:col-span-2 bg-pcb-950/60 rounded-xl p-3.5 border border-emerald-500/20">
-                            <span class="text-[11px] font-mono text-emerald-400 uppercase block mb-1 flex items-center gap-1.5">
-                                <i data-lucide="package-check" class="w-3 h-3"></i>
-                                Alcance de Entrega
-                            </span>
-                            <p class="text-slate-200 font-medium">Solo PCB (Gerber, BOM, CPL para JLCPCB) + firmware básico de prueba (bring-up)</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Los 3 servicios concretos -->
-                <div class="rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 sm:p-6 flex flex-col justify-between gap-4">
-                    <div>
-                        <h3 class="text-base font-semibold text-white flex items-center gap-2 border-b border-pcb-700/60 pb-3 mb-4">
-                            <i data-lucide="briefcase" class="w-4 h-4 text-copper"></i>
-                            3 Servicios para Marzo
-                        </h3>
-                        <ul class="space-y-3 text-sm">
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
-                                <span class="text-slate-300">Pasar prototipos (ESP32/Arduino/sensores) a <strong class="text-white">PCB lista para fabricar</strong> (Gerber, BOM, CPL).</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
-                                <span class="text-slate-300"><strong class="text-white">Creación de librerías</strong> (símbolos, footprints y modelos 3D) a pedido.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="w-5 h-5 rounded-md bg-emerald-500/10 text-emerald-400 font-mono text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
-                                <span class="text-slate-300"><strong class="text-white">PCB + código base de prueba</strong> en C para validar que el hardware funciona.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <button onclick="switchTab('temario')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-pcb-950 font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
-                        Ir al Checklist de Módulos
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <button onclick="openResetModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 transition">
+                        Reiniciar
                     </button>
                 </div>
             </div>
+            <div class="w-full h-2.5 rounded-full bg-gray-800/90 overflow-hidden">
+                <div id="global-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- PESTAÑA 2: TEMARIO Y CHECKLIST             -->
-        <!-- ========================================== -->
-        <section id="view-temario" class="tab-view hidden space-y-6">
-            <!-- Encabezado Proyecto Integrador -->
-            <div class="rounded-2xl bg-gradient-to-br from-pcb-800/90 to-pcb-900 border border-emerald-500/30 p-5 sm:p-6 shadow-xl">
-                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                        <i data-lucide="circuit-board" class="w-6 h-6"></i>
+        <!-- ==================== PESTAÑA 1: RESUMEN ==================== -->
+        <section id="tab-dashboard" class="tab-panel space-y-6">
+            <!-- Resumen Ejecutivo + 3 Servicios -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 rounded-2xl border border-gray-800 bg-[#0d1318]/90 p-6 flex flex-col justify-between gap-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-base font-semibold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Resumen Ejecutivo
+                        </h2>
+                        <span class="text-xs font-mono text-gray-500">Perfil Híbrido · 100% Autodidacta</span>
                     </div>
-                    <div class="space-y-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">Hilo Conductor · Proyecto Integrador</span>
-                            <span class="text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full">Pedido real: Semana 6</span>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="rounded-xl border border-gray-800/90 bg-gray-900/50 p-4">
+                            <p class="text-[10px] font-mono uppercase tracking-wider text-gray-400 mb-1">Meta Temporal</p>
+                            <p class="text-sm font-semibold text-white">Marzo 2027 (~10 semanas)</p>
                         </div>
-                        <h2 class="text-lg sm:text-xl font-bold text-white">Placa Híbrida IoT + Control Simple (4 Capas)</h2>
-                        <p class="text-sm text-slate-300">ESP32-WROOM · Fuente 12V/24V → 3.3V con protecciones (inversa, PTC, TVS) · USB-C · Borneras E/S · Transceptor RS485.</p>
+                        <div class="rounded-xl border border-gray-800/90 bg-gray-900/50 p-4">
+                            <p class="text-[10px] font-mono uppercase tracking-wider text-gray-400 mb-1">Dedicación Objetivo</p>
+                            <p class="text-sm font-semibold text-white">15 h/sem · ~150 h totales (piso 10 h)</p>
+                        </div>
+                        <div class="rounded-xl border border-gray-800/90 bg-gray-900/50 p-4">
+                            <p class="text-[10px] font-mono uppercase tracking-wider text-gray-400 mb-1">Nicho Elegido</p>
+                            <p class="text-sm font-semibold text-emerald-400">Opción C: Híbrido (IoT + Control simple)</p>
+                        </div>
+                        <div class="rounded-xl border border-gray-800/90 bg-gray-900/50 p-4">
+                            <p class="text-[10px] font-mono uppercase tracking-wider text-gray-400 mb-1">Alcance de Entrega</p>
+                            <p class="text-sm font-semibold text-white">Solo PCB + firmware básico (Bring-up)</p>
+                        </div>
+                        <div class="rounded-xl border border-gray-800/90 bg-gray-900/50 p-4 sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[10px] font-mono uppercase tracking-wider text-gray-400 mb-1">Proyecto Integrador</p>
+                                <p class="text-sm font-semibold text-white">PCB 4 capas · ESP32-WROOM + Fuente 12/24V→3.3V + USB-C + RS485</p>
+                            </div>
+                            <span class="self-start sm:self-center shrink-0 text-[11px] font-mono px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300">
+                                Hito: Pedir en Sem 6
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 Servicios para Marzo -->
+                <div class="rounded-2xl border border-gray-800 bg-[#0d1318]/90 p-6 flex flex-col justify-between gap-5">
+                    <div>
+                        <h2 class="text-base font-semibold text-white mb-4 flex items-center gap-2">
+                            <span class="text-amber-400">◆</span>
+                            3 Servicios para Marzo
+                        </h2>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-semibold flex items-center justify-center shrink-0">1</span>
+                                <span>Pasar prototipos (ESP32/Arduino) a <strong class="text-white">PCB lista para fabricar</strong> (Gerber, BOM, CPL).</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-semibold flex items-center justify-center shrink-0">2</span>
+                                <span><strong class="text-white">Creación de librerías</strong> (símbolos, footprints IPC y modelos 3D) a pedido.</span>
+                            </li>
+                            <li class="flex gap-3">
+                                <span class="w-6 h-6 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-semibold flex items-center justify-center shrink-0">3</span>
+                                <span><strong class="text-white">PCB + código base de prueba</strong> en C para validar el hardware.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="switchTab('modules')" class="w-full py-2.5 px-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold transition">
+                            Ver Teoría →
+                        </button>
+                        <button onclick="switchTab('project')" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 text-xs font-semibold transition">
+                            Ver Proyecto →
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Contenedor donde se renderizan los 6 módulos -->
-            <div id="modules-container" class="space-y-4"></div>
+            <!-- Roadmap Semana a Semana (Completo) -->
+            <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="text-sm font-mono uppercase tracking-wider text-gray-300 flex items-center gap-2">
+                        <span class="text-emerald-400">▸</span>
+                        Plan de Ejecución Semana a Semana (10 Semanas)
+                    </h2>
+                    <span id="weeks-counter" class="text-xs font-mono text-emerald-400">0 / 10 semanas completadas</span>
+                </div>
+                <div id="weeks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+            </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- PESTAÑA 3: RECURSOS (NUEVA)                -->
-        <!-- ========================================== -->
-        <section id="view-recursos" class="tab-view hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 sm:p-6">
+        <!-- ==================== PESTAÑA 2: MÓDULOS (TEORÍA) ==================== -->
+        <section id="tab-modules" class="tab-panel hidden space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <p class="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-1">Bloque 4 · 100% Autodidacta</p>
-                    <h2 class="text-xl sm:text-2xl font-bold text-white">Recursos Principales por Módulo</h2>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-1">Links curados para no perder tiempo saltando de video en video. Podés agregar o eliminar los tuyos.</p>
+                    <h2 class="text-lg font-bold text-white">Módulos · Base Teórica</h2>
+                    <p class="text-xs sm:text-sm text-gray-400">Todos los conceptos teóricos organizados en acordeones verticales desplegables, separados de la ejecución del proyecto.</p>
                 </div>
-                <button onclick="resetResourcesToDefault()" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-pcb-800 hover:bg-pcb-700 px-3 py-2 rounded-lg border border-pcb-600 transition-colors shrink-0">
-                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                    Restaurar por defecto
+                <div class="flex gap-2 shrink-0">
+                    <button onclick="expandAll('module', true)" class="px-3 py-1.5 rounded-lg text-xs bg-gray-800 hover:bg-gray-700 text-gray-200 transition">Expandir todo</button>
+                    <button onclick="expandAll('module', false)" class="px-3 py-1.5 rounded-lg text-xs bg-gray-800 hover:bg-gray-700 text-gray-200 transition">Contraer todo</button>
+                </div>
+            </div>
+            <div id="modules-container" class="flex flex-col gap-3"></div>
+        </section>
+
+        <!-- ==================== PESTAÑA 3: PROYECTO ==================== -->
+        <section id="tab-project" class="tab-panel hidden space-y-6">
+            <!-- Especificaciones de la Placa -->
+            <div class="rounded-2xl border border-emerald-500/25 bg-[#0d1318]/90 p-6">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+                    <div>
+                        <span class="inline-block text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-2">
+                            Proyecto Integrador · Práctica Real
+                        </span>
+                        <h2 class="text-lg font-bold text-white">Placa Híbrida IoT + Control Simple (4 Capas)</h2>
+                        <p class="text-xs sm:text-sm text-gray-400 mt-1">Todo lo aprendido en los módulos teóricos se aplica acá hasta fabricar la placa real en JLCPCB y probarla en banco.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="rounded-xl border border-gray-800 bg-gray-900/60 p-3">
+                        <p class="font-mono text-gray-500 uppercase text-[10px]">Microcontrolador</p>
+                        <p class="text-white font-semibold mt-0.5">ESP32-WROOM-32</p>
+                        <p class="text-gray-400 mt-0.5">Reset/Boot, USB-UART, Keep-out RF</p>
+                    </div>
+                    <div class="rounded-xl border border-gray-800 bg-gray-900/60 p-3">
+                        <p class="font-mono text-gray-500 uppercase text-[10px]">Alimentación</p>
+                        <p class="text-white font-semibold mt-0.5">12V / 24V → 3.3V</p>
+                        <p class="text-gray-400 mt-0.5">Regulador Buck + PTC + TVS + inv.</p>
+                    </div>
+                    <div class="rounded-xl border border-gray-800 bg-gray-900/60 p-3">
+                        <p class="font-mono text-gray-500 uppercase text-[10px]">Comunicaciones</p>
+                        <p class="text-white font-semibold mt-0.5">USB-C + RS485</p>
+                        <p class="text-gray-400 mt-0.5">Pares diferenciales y borneras E/S</p>
+                    </div>
+                    <div class="rounded-xl border border-gray-800 bg-gray-900/60 p-3">
+                        <p class="font-mono text-gray-500 uppercase text-[10px]">Stackup</p>
+                        <p class="text-white font-semibold mt-0.5">4 Capas (JLCPCB)</p>
+                        <p class="text-gray-400 mt-0.5">Señal / GND / PWR / Señal</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h3 class="text-sm font-mono uppercase tracking-wider text-gray-300">Fases de Ejecución del Proyecto</h3>
+                <div class="flex gap-2 shrink-0">
+                    <button onclick="expandAll('proj', true)" class="px-3 py-1.5 rounded-lg text-xs bg-gray-800 hover:bg-gray-700 text-gray-200 transition">Expandir todo</button>
+                    <button onclick="expandAll('proj', false)" class="px-3 py-1.5 rounded-lg text-xs bg-gray-800 hover:bg-gray-700 text-gray-200 transition">Contraer todo</button>
+                </div>
+            </div>
+            <div id="project-container" class="flex flex-col gap-3"></div>
+        </section>
+
+        <!-- ==================== PESTAÑA 4: RECURSOS ==================== -->
+        <section id="tab-resources" class="tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-white">Recursos Principales</h2>
+                    <p class="text-xs sm:text-sm text-gray-400">1 recurso principal por módulo (100% gratis) + espacio para guardar tus propios links.</p>
+                </div>
+                <button onclick="restoreDefaultResources()" class="self-start sm:self-center px-3 py-1.5 rounded-lg text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 transition">
+                    Restaurar predeterminados
                 </button>
             </div>
 
-            <!-- Grid de tarjetas de recursos -->
             <div id="resources-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-            <!-- Formulario para agregar recurso personalizado -->
-            <div class="rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 sm:p-6 space-y-4">
-                <div>
-                    <h3 class="text-base font-semibold text-white flex items-center gap-2">
-                        <i data-lucide="bookmark-plus" class="w-4 h-4 text-emerald-400"></i>
-                        Agregar Nuevo Recurso
-                    </h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Se guarda automáticamente en este navegador.</p>
+            <!-- Agregar recurso propio -->
+            <form onsubmit="addCustomResource(event)" class="rounded-2xl border border-gray-800 bg-[#0d1318]/90 p-5 space-y-4">
+                <h3 class="text-sm font-semibold text-white">Agregar recurso propio</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input id="res-title" type="text" required placeholder="Título (ej: Datasheet ESP32)" class="rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500">
+                    <input id="res-module" type="text" placeholder="Módulo (ej: Módulo 2)" class="rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500">
+                    <input id="res-url" type="url" required placeholder="https://..." class="rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500">
                 </div>
-                <form id="custom-resource-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input id="res-title" type="text" required placeholder="Título del recurso (ej. Datasheet ESP32-WROOM)" class="rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 px-3.5 py-2.5 outline-none transition-colors">
-                    <input id="res-url" type="url" required placeholder="https://..." class="rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 px-3.5 py-2.5 outline-none transition-colors">
-                    <select id="res-module" class="rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 px-3.5 py-2.5 outline-none transition-colors">
-                        <option value="Módulo 1">Módulo 1: KiCad y Librerías</option>
-                        <option value="Módulo 2">Módulo 2: Esquemático</option>
-                        <option value="Módulo 3">Módulo 3: Layout 4 capas</option>
-                        <option value="Módulo 4">Módulo 4: DFM / DFA</option>
-                        <option value="Módulo 5">Módulo 5: Firmware Bring-up</option>
-                        <option value="Módulo 6">Módulo 6: Portafolio / Comercial</option>
-                        <option value="General">General / Extra</option>
-                    </select>
-                    <input id="res-desc" type="text" placeholder="Descripción corta (qué sacar de acá)..." class="rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 px-3.5 py-2.5 outline-none transition-colors">
-                    <div class="sm:col-span-2 flex justify-end">
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-pcb-950 font-semibold text-sm flex items-center gap-2 transition-colors">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            Guardar Recurso
-                        </button>
-                    </div>
+                <input id="res-desc" type="text" placeholder="¿Qué sacar de acá? (opcional)" class="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500">
+                <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-gray-950 text-xs font-semibold transition">
+                    + Guardar link
+                </button>
+            </form>
+        </section>
+
+        <!-- ==================== PESTAÑA 5: NOTAS Y TAREAS ==================== -->
+        <section id="tab-notes" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="rounded-2xl border border-gray-800 bg-[#0d1318]/90 p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-semibold text-white">Bloc de Notas Libre</h2>
+                    <span id="notes-status" class="text-[11px] font-mono text-gray-500">Autoguardado</span>
+                </div>
+                <textarea id="notes-area" rows="12" placeholder="Anotá acá tus horarios semanales, dudas técnicas, precios que investigues o links temporales..." class="w-full flex-1 rounded-xl bg-gray-900/70 border border-gray-700/80 p-3.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-emerald-500 font-mono leading-relaxed"></textarea>
+            </div>
+
+            <div class="rounded-2xl border border-gray-800 bg-[#0d1318]/90 p-5 flex flex-col gap-4">
+                <h2 class="text-base font-semibold text-white">Tareas Personalizadas</h2>
+                <form onsubmit="addCustomTask(event)" class="flex gap-2">
+                    <input id="custom-task-input" type="text" required placeholder="Ej: Revisar stock de conectores USB-C..." class="flex-1 rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500">
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-gray-950 text-xs font-semibold transition shrink-0">
+                        Agregar
+                    </button>
                 </form>
+                <div id="custom-tasks-list" class="space-y-2"></div>
             </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- PESTAÑA 4: NOTAS Y BLOQUES 3–5             -->
-        <!-- ========================================== -->
-        <section id="view-notas" class="tab-view hidden space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <!-- Bloc de notas editable -->
-                <div class="space-y-4">
-                    <div class="rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <label for="note-b3" class="text-sm font-semibold text-white flex items-center gap-2">
-                                <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">B3</span>
-                                Disponibilidad y Horas Semanales
-                            </label>
-                            <span class="text-[11px] font-mono text-slate-500 save-indicator">Auto-guardado</span>
-                        </div>
-                        <textarea id="note-b3" rows="3" placeholder="Ej: Lunes a viernes 2 hs por día, sábados 4 hs. Descontar semana de..." class="note-area w-full rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 p-3 outline-none transition-colors"></textarea>
-                    </div>
-
-                    <div class="rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <label for="note-b4" class="text-sm font-semibold text-white flex items-center gap-2">
-                                <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">B4</span>
-                                Modalidad y Links de Recursos / Cursos
-                            </label>
-                            <span class="text-[11px] font-mono text-slate-500 save-indicator">Auto-guardado</span>
-                        </div>
-                        <textarea id="note-b4" rows="4" placeholder="Pegá links de YouTube (Phil's Lab, Robert Feranec), cursos evaluados (Intecx, TR3BOL, UTN) o datasheets clave..." class="note-area w-full rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 p-3 outline-none transition-colors"></textarea>
-                    </div>
-
-                    <div class="rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <label for="note-b5" class="text-sm font-semibold text-white flex items-center gap-2">
-                                <span class="text-xs font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">B5</span>
-                                Ajustes de Cronograma y Portafolio
-                            </label>
-                            <span class="text-[11px] font-mono text-slate-500 save-indicator">Auto-guardado</span>
-                        </div>
-                        <textarea id="note-b5" rows="3" placeholder="Anotá fechas límite reales, presupuesto estimado para pedir la PCB en JLCPCB, ideas para el README de GitHub..." class="note-area w-full rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 p-3 outline-none transition-colors"></textarea>
-                    </div>
-                </div>
-
-                <!-- Tareas personalizadas -->
-                <div class="rounded-2xl bg-pcb-900/90 border border-pcb-700/80 p-5 flex flex-col gap-4 h-fit">
-                    <div>
-                        <h3 class="text-base font-semibold text-white flex items-center gap-2">
-                            <i data-lucide="list-plus" class="w-4 h-4 text-emerald-400"></i>
-                            Tareas Personalizadas Extra
-                        </h3>
-                        <p class="text-xs text-slate-400 mt-1">Agregá pendientes sueltos (ej. "Instalar KiCad 9", "Revisar stock ESP32-WROOM en LCSC").</p>
-                    </div>
-
-                    <form id="custom-task-form" class="flex gap-2">
-                        <input id="custom-task-input" type="text" placeholder="Escribir nueva tarea..." class="flex-1 rounded-xl bg-pcb-950 border border-pcb-700 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 text-sm text-slate-200 placeholder-slate-600 px-3.5 py-2.5 outline-none transition-colors">
-                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-pcb-950 font-semibold text-sm flex items-center gap-1.5 transition-colors shrink-0">
-                            <i data-lucide="plus" class="w-4 h-4"></i>
-                            Agregar
-                        </button>
-                    </form>
-
-                    <ul id="custom-tasks-list" class="space-y-2"></ul>
-                    <p id="custom-tasks-empty" class="text-xs text-slate-500 text-center py-6 border border-dashed border-pcb-700 rounded-xl">
-                        Todavía no agregaste tareas personalizadas.
-                    </p>
-                </div>
-            </div>
-        </section>
     </main>
 
-    <!-- Modal de confirmación para reiniciar progreso (sin usar confirm()) -->
+    <!-- Modal de Confirmación para Reiniciar (sin usar confirm()) -->
     <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="bg-pcb-900 border border-pcb-700 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex items-center gap-3 text-rose-400">
-                <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center shrink-0">
-                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-                </div>
-                <h3 class="text-base font-bold text-white">¿Reiniciar progreso?</h3>
-            </div>
-            <p class="text-sm text-slate-300">Esto va a desmarcar todas las casillas del checklist de los 6 módulos y borrar las tareas personalizadas. Las notas de los Bloques 3–5 se mantienen.</p>
-            <div class="flex items-center justify-end gap-2 pt-2">
-                <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-pcb-800 hover:bg-pcb-700 text-slate-200 text-sm font-medium transition-colors">Cancelar</button>
-                <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-semibold transition-colors">Sí, reiniciar</button>
+        <div class="w-full max-w-sm rounded-2xl border border-red-500/30 bg-[#0d1318] p-6 shadow-2xl space-y-4">
+            <h3 class="text-base font-bold text-white">¿Reiniciar todo el progreso?</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">Esto va a desmarcar todas las semanas, ítems teóricos, fases del proyecto, tareas personalizadas y borrar las notas guardadas en este navegador.</p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeResetModal()" class="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs font-medium text-gray-200 transition">Cancelar</button>
+                <button onclick="confirmReset()" class="px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white transition">Sí, reiniciar</button>
             </div>
         </div>
     </div>
 
     <script>
-        // ==========================================
-        // DATOS DEL TEMARIO MAESTRO V2 (6 MÓDULOS)
-        // ==========================================
-        const MODULES = [
+        // ==================== DATOS DEL PLAN ====================
+        const WEEKS_DATA = [
+            { id: 'w1', num: 1, mod: 'Mód. 1', title: 'KiCad y Librerías', hours: '~15 h', goal: 'Instalar/configurar KiCad 8/9, practicar atajos y listar los componentes exactos del proyecto (ESP32-WROOM, buck, USB-C, RS485) verificando stock en LCSC.' },
+            { id: 'w2', num: 2, mod: 'Mód. 1 + 2', title: 'Librerías + Fuente', hours: '~15 h', goal: 'Crear símbolos, footprints IPC y modelos 3D faltantes. Arrancar el esquemático jerárquico (hoja de Fuente y Protecciones).' },
+            { id: 'w3', num: 3, mod: 'Mód. 2', title: 'Esquemático Completo', hours: '~15 h', goal: 'Terminar el esquemático (ESP32-WROOM, USB-UART y RS485/borneras), documentar valores/números de parte y dejar el ERC limpio.' },
+            { id: 'w4', num: 4, mod: 'Mód. 3', title: 'Layout 4 Capas (Inicio)', hours: '~18 h', goal: 'Definir Net Classes y stackup de 4 capas (Señal/GND/PWR/Señal), importar contorno .dxf, hacer placement y rutear críticos (USB, RS485, fuente, RF).' },
+            { id: 'w5', num: 5, mod: 'Mód. 3', title: 'Layout 4 Capas (Cierre)', hours: '~17 h', goal: 'Completar enrutamiento, planos GND continuos, thermal vias, exportar .step y dejar el DRC en cero. (Opcional: revisión en r/PrintedCircuitBoard).' },
+            { id: 'w6', num: 6, mod: 'Mód. 4', title: 'DFM/DFA + Pedido Real', hours: '~15 h', critical: true, goal: 'HITO CRÍTICO: Adaptar reglas a JLCPCB, generar/revisar Gerber, Drill, BOM y CPL (rotaciones) y mandar a fabricar la placa real.' },
+            { id: 'w7', num: 7, mod: 'Mód. 5', title: 'Firmware Bring-up', hours: '~15 h', goal: 'Mientras viaja la placa: armar el proyecto en PlatformIO (C) con el código base de prueba (LED de estado, E/S, UART y RS485).' },
+            { id: 'w8', num: 8, mod: 'Mód. 5 + 6', title: 'Firmware + Repo GitHub', hours: '~15 h', goal: 'Avanzar con el firmware y preparar la estructura del repositorio de GitHub (README.md, diagrama de bloques, esquemático PDF y renders 3D).' },
+            { id: 'w9', num: 9, mod: 'Mód. 5', title: 'Pruebas en Banco', hours: '~15 h', goal: 'Al recibir la placa: inspección visual, medir tensiones, flashear el firmware de bring-up, validar todo y sacar fotos/video andando.' },
+            { id: 'w10', num: 10, mod: 'Mód. 6', title: 'Portafolio y Comercial', hours: '~10 h', goal: 'Subir fotos/video al README de GitHub, crear perfiles en Upwork/Workana/Fiverr, publicar tus 3 servicios y armar tabla base de precios.' }
+        ];
+
+        const THEORY_MODULES = [
             {
-                id: 'm1',
-                title: 'Módulo 1: KiCad y Librerías',
-                weeks: 'Semanas 1–2 · ~25 h',
-                accent: 'emerald',
-                tasks: [
-                    { id: 'm1_t1', text: 'Entorno y atajos de KiCad 8/9' },
-                    { id: 'm1_t2', text: 'Creación de símbolos esquemáticos (solo componentes del proyecto)' },
-                    { id: 'm1_t3', text: 'Creación de footprints IPC (solo componentes del proyecto)' },
-                    { id: 'm1_t4', text: 'Vinculación de modelos 3D (.step)' },
-                    { id: 'm1_t5', text: 'Búsqueda y verificación de stock en LCSC / Mouser / DigiKey' }
+                id: 'mod1',
+                tag: 'Módulo 1 · ~25 h',
+                title: 'KiCad y Librerías (La base)',
+                summary: 'Entorno, atajos, creación de símbolos, footprints IPC y modelos 3D.',
+                items: [
+                    { id: 't1_1', text: 'Configurar entorno, grillas y atajos de teclado en KiCad 8/9' },
+                    { id: 't1_2', text: 'Entender cómo leer un datasheet para crear símbolos esquemáticos ordenados' },
+                    { id: 't1_3', text: 'Criterios IPC para footprints: tamaño de pads, serigrafía, courtyard y origen' },
+                    { id: 't1_4', text: 'Vinculación y alineación de modelos 3D (.step)' },
+                    { id: 't1_5', text: 'Búsqueda y verificación de stock real en LCSC, Mouser y DigiKey' }
                 ]
             },
             {
-                id: 'm2',
-                title: 'Módulo 2: Esquemático Profesional del Proyecto',
-                weeks: 'Semanas 2–3 · ~25 h',
-                accent: 'emerald',
-                tasks: [
-                    { id: 'm2_t1', text: 'Hojas jerárquicas (Fuente, ESP32, RS485/Borneras)' },
-                    { id: 'm2_t2', text: 'Etiquetas de red, anotación, documentación y ERC limpio' },
-                    { id: 'm2_t3', text: 'Regulador buck (12V/24V → 3.3V) y cálculo básico' },
-                    { id: 'm2_t4', text: 'Protección de polaridad inversa, fusible PTC y diodos TVS' },
-                    { id: 'm2_t5', text: 'ESP32-WROOM (reset/boot, USB-UART, keep-out RF) y RS485 básico' }
+                id: 'mod2',
+                tag: 'Módulo 2 · ~25 h',
+                title: 'Esquemático Profesional y Bloques Híbridos',
+                summary: 'Hojas jerárquicas, ERC, etapa buck, protecciones, ESP32 y RS485.',
+                items: [
+                    { id: 't2_1', text: 'Organización en hojas jerárquicas, etiquetas de red y anotación limpia' },
+                    { id: 't2_2', text: 'Reglas ERC (Electrical Rules Check) sin ignorar errores a la fuerza' },
+                    { id: 't2_3', text: 'Teoría de fuente buck (12V/24V → 3.3V), desacoplo y disipación básica' },
+                    { id: 't2_4', text: 'Protecciones esenciales: polaridad inversa, fusible PTC y diodos TVS' },
+                    { id: 't2_5', text: 'Módulo ESP32-WROOM: reset, boot, pull-ups, USB-UART y keep-out RF' },
+                    { id: 't2_6', text: 'Interfaz RS485 básica: resistencias de terminación y polarización' }
                 ]
             },
             {
-                id: 'm3',
-                title: 'Módulo 3: Layout 2 y 4 capas + Mecánica mínima',
-                weeks: 'Semanas 4–5 · ~35 h',
-                accent: 'cyan',
-                tasks: [
-                    { id: 'm3_t1', text: 'Net Classes (anchos de pista, clearance, vías)' },
-                    { id: 'm3_t2', text: 'Stackup de 4 capas (Señal / GND / Alimentación / Señal)' },
-                    { id: 'm3_t3', text: 'Placement y enrutamiento limpio + planos de masa continuos y thermal vias' },
-                    { id: 'm3_t4', text: 'Pares diferenciales básicos (USB/RS485) y zona keep-out para antena' },
-                    { id: 'm3_t5', text: 'Mecánica mínima: importar contorno .dxf y exportar .step para chequear colisiones' },
-                    { id: 'm3_t6', text: 'DRC sin errores' }
+                id: 'mod3',
+                tag: 'Módulo 3 · ~35 h',
+                title: 'Layout PCB (2 y 4 Capas) + Mecánica Mínima',
+                summary: 'Net Classes, stackup, placement, enrutamiento, planos GND y DRC.',
+                items: [
+                    { id: 't3_1', text: 'Net Classes: anchos de pista según corriente, clearance y tamaño de vías' },
+                    { id: 't3_2', text: 'Stackup de 4 capas (Señal / GND / Alimentación / Señal) y retorno de corriente' },
+                    { id: 't3_3', text: 'Criterios de placement según flujo de señal, conectores y ruido' },
+                    { id: 't3_4', text: 'Planos de masa continuos (ground pours), thermal vias y pares diferenciales (USB/RS485)' },
+                    { id: 't3_5', text: 'Importar contorno .dxf, exportar .step para colisiones y cerrar DRC en cero' }
                 ]
             },
             {
-                id: 'm4',
-                title: 'Módulo 4: DFM / DFA y Pedido Real',
-                weeks: 'Semana 6 · ~15 h',
-                accent: 'amber',
-                tasks: [
-                    { id: 'm4_t1', text: 'Adaptar reglas a JLCPCB o PCBWay' },
-                    { id: 'm4_t2', text: 'Generar y revisar archivos Gerber y Drill en visor' },
-                    { id: 'm4_t3', text: 'Generar y corregir BOM y CPL (Pick & Place, rotaciones, Basic vs Extended)' },
-                    { id: 'm4_t4', text: 'Hito clave: Mandar a fabricar la placa real' }
+                id: 'mod4',
+                tag: 'Módulo 4 · ~15 h',
+                title: 'DFM / DFA (Manufactura y Ensamblaje)',
+                summary: 'Reglas de JLCPCB/PCBWay, Gerber, Drill, BOM y Pick & Place (CPL).',
+                items: [
+                    { id: 't4_1', text: 'Adaptar reglas de diseño a capacidades reales de JLCPCB / PCBWay' },
+                    { id: 't4_2', text: 'Generación e inspección de archivos Gerber y Drill en visor' },
+                    { id: 't4_3', text: 'Armado de BOM y CPL (rotaciones, empaquetados, piezas Basic vs Extended)' },
+                    { id: 't4_4', text: 'Exportación de planos de ensamblaje en PDF y renders 3D para clientes' }
                 ]
             },
             {
-                id: 'm5',
-                title: 'Módulo 5: Firmware de Bring-up y Validación',
-                weeks: 'Semanas 7–9 · ~30 h',
-                accent: 'cyan',
-                tasks: [
-                    { id: 'm5_t1', text: 'Preparar código mínimo en C (PlatformIO) mientras viaja la placa' },
-                    { id: 'm5_t2', text: 'Test de fuente y medición de tensiones en banco' },
-                    { id: 'm5_t3', text: 'Test de LED de estado y lectura de E/S' },
-                    { id: 'm5_t4', text: 'Test de comunicación serie / RS485' },
-                    { id: 'm5_t5', text: 'Fotos y video corto de la placa funcionando' }
+                id: 'mod5',
+                tag: 'Módulo 5 · ~30 h',
+                title: 'Firmware de Prueba (Bring-up)',
+                summary: 'Código mínimo en C (PlatformIO/ESP-IDF) y metodología de validación.',
+                items: [
+                    { id: 't5_1', text: 'Estructura mínima de un proyecto en C con PlatformIO para ESP32' },
+                    { id: 't5_2', text: 'Secuencia de validación en banco: inspección visual y medición de tensiones' },
+                    { id: 't5_3', text: 'Tests básicos: LED de estado, lectura de E/S, UART y trama RS485' }
                 ]
             },
             {
-                id: 'm6',
-                title: 'Módulo 6: Portafolio y Captación de Clientes',
-                weeks: 'Semanas 9–10 · ~20 h',
-                accent: 'emerald',
-                tasks: [
-                    { id: 'm6_t1', text: 'GitHub prolijo con README, diagrama de bloques, esquema PDF y renders 3D' },
-                    { id: 'm6_t2', text: 'Agregar fotos y video de la placa real al repositorio' },
-                    { id: 'm6_t3', text: 'Armar perfil en Upwork / Workana / Fiverr' },
-                    { id: 'm6_t4', text: 'Redactar los 3 servicios concretos y definir entregables claros' },
-                    { id: 'm6_t5', text: 'Armar tabla simple de precios/horas para primeros presupuestos' }
+                id: 'mod6',
+                tag: 'Módulo 6 · ~20 h',
+                title: 'Portafolio y Estrategia Comercial',
+                summary: 'GitHub profesional, perfiles freelance, entregables y cotización.',
+                items: [
+                    { id: 't6_1', text: 'Cómo armar un README.md técnico que venda (bloques, PDF, renders, fotos/video)' },
+                    { id: 't6_2', text: 'Optimización de perfil y redacción de los 3 servicios en Upwork/Workana/Fiverr' },
+                    { id: 't6_3', text: 'Definir alcance exacto (qué incluye y qué no) y tabla base de precios/horas' }
                 ]
             }
         ];
 
-        // ==========================================
-        // RECURSOS PRECARGADOS (BLOQUE 4)
-        // ==========================================
+        const PROJECT_PHASES = [
+            {
+                id: 'proj1',
+                tag: 'Fase 1 · Sem 1–2',
+                title: 'Selección de Componentes y Librerías del Proyecto',
+                summary: 'Elegir piezas reales con stock en LCSC y preparar símbolos/footprints.',
+                items: [
+                    { id: 'p1_1', text: 'Definir BOM preliminar: ESP32-WROOM, regulador buck, USB-C, transceptor RS485 y protecciones' },
+                    { id: 'p1_2', text: 'Verificar stock y si son Basic/Extended en LCSC' },
+                    { id: 'p1_3', text: 'Crear o validar los símbolos, footprints IPC y modelos 3D faltantes en KiCad' }
+                ]
+            },
+            {
+                id: 'proj2',
+                tag: 'Fase 2 · Sem 2–3',
+                title: 'Esquemático Jerárquico de la Placa',
+                summary: 'Dibujar las hojas reales de la placa y cerrar ERC limpio.',
+                items: [
+                    { id: 'p2_1', text: 'Hoja 1: Alimentación 12V/24V → 3.3V con polaridad inversa, PTC y TVS' },
+                    { id: 'p2_2', text: 'Hoja 2: ESP32-WROOM con reset/boot, programación USB-C/UART y pines de E/S' },
+                    { id: 'p2_3', text: 'Hoja 3: Transceptor RS485 con terminación/polarización y borneras protegidas' },
+                    { id: 'p2_4', text: 'Cargar números de parte (MPN/LCSC) y dejar el ERC con 0 errores' }
+                ]
+            },
+            {
+                id: 'proj3',
+                tag: 'Fase 3 · Sem 4–5',
+                title: 'Layout de 4 Capas y Chequeo Mecánico',
+                summary: 'Placement, ruteo completo, keep-out RF y DRC en cero.',
+                items: [
+                    { id: 'p3_1', text: 'Importar contorno .dxf con agujeros de montaje y configurar stackup de 4 capas' },
+                    { id: 'p3_2', text: 'Ubicar conectores, fuente, ESP32 (con zona keep-out RF) y RS485' },
+                    { id: 'p3_3', text: 'Enrutar alimentación, pares diferenciales (USB/RS485) y planos de GND con thermal vias' },
+                    { id: 'p3_4', text: 'Exportar .step para revisar colisiones y cerrar DRC con 0 errores' }
+                ]
+            },
+            {
+                id: 'proj4',
+                tag: 'Fase 4 · Sem 6 (HITO)',
+                title: 'Exportación DFM/DFA y Pedido a JLCPCB',
+                summary: 'Generar archivos de producción y encargar el prototipo físico.',
+                items: [
+                    { id: 'p4_1', text: 'Generar Gerber, Drill, BOM y CPL optimizados para JLCPCB' },
+                    { id: 'p4_2', text: 'Revisar vista previa de montaje SMD (orientación y rotaciones de ICs/diodos)' },
+                    { id: 'p4_3', text: 'Confirmar pedido real de fabricación para que corra el envío en paralelo' }
+                ]
+            },
+            {
+                id: 'proj5',
+                tag: 'Fase 5 · Sem 7–10',
+                title: 'Bring-up en Banco y Publicación en Portfolio',
+                summary: 'Firmware en C, pruebas reales, fotos/video y GitHub listo.',
+                items: [
+                    { id: 'p5_1', text: 'Escribir código de prueba en PlatformIO (LED, E/S, UART, RS485)' },
+                    { id: 'p5_2', text: 'Recibir la placa, medir tensiones, flashear y validar todo en banco' },
+                    { id: 'p5_3', text: 'Grabar video corto, sacar buenas fotos y completar README.md en GitHub' },
+                    { id: 'p5_4', text: 'Publicar los 3 servicios en Upwork / Workana / Fiverr usando esta placa como caso estrella' }
+                ]
+            }
+        ];
+
         const DEFAULT_RESOURCES = [
-            {
-                id: 'res_d1',
-                module: 'Módulo 1',
-                title: 'DigiKey – "Getting Started with KiCad"',
-                url: 'https://www.youtube.com/playlist?list=PLEBQazB0HUyR24MSWuPuN2lR1m1S6z7P2',
-                desc: 'Entorno, atajos, creación de símbolos, footprints IPC y modelos 3D.',
-                isDefault: true
-            },
-            {
-                id: 'res_d1b',
-                module: 'Módulo 1',
-                title: 'Documentación oficial de KiCad 8/9',
-                url: 'https://docs.kicad.org/',
-                desc: 'Referencia oficial para atajos, editor de librerías y reglas de diseño.',
-                isDefault: true
-            },
-            {
-                id: 'res_d2',
-                module: 'Módulo 2',
-                title: "Phil's Lab (YouTube) – ESP32 / STM32 Hardware Design",
-                url: 'https://www.youtube.com/@PhilsLab',
-                desc: 'Hojas jerárquicas, fuente buck, protecciones (PTC/TVS), reset/boot y keep-out RF.',
-                isDefault: true
-            },
-            {
-                id: 'res_d3',
-                module: 'Módulo 3',
-                title: 'Robert Feranec / Fedevel (YouTube)',
-                url: 'https://www.youtube.com/@RobertFeranec',
-                desc: 'Stackup de 4 capas, Net Classes, pares diferenciales (USB/RS485) y planos GND.',
-                isDefault: true
-            },
-            {
-                id: 'res_d4',
-                module: 'Módulo 4',
-                title: 'Guías oficiales de JLCPCB',
-                url: 'https://jlcpcb.com/help/catalog/1-pcb-design',
-                desc: 'Reglas de diseño, piezas Basic vs Extended y exportación de Gerber/BOM/CPL sin errores.',
-                isDefault: true
-            },
-            {
-                id: 'res_d5',
-                module: 'Módulo 5',
-                title: 'Documentación de PlatformIO / Espressif ESP-IDF',
-                url: 'https://docs.platformio.org/en/latest/platforms/espressif32.html',
-                desc: 'Código mínimo en C para probar fuente, LEDs, E/S y RS485.',
-                isDefault: true
-            },
-            {
-                id: 'res_d6',
-                module: 'Módulo 6',
-                title: 'r/PrintedCircuitBoard (Reddit)',
-                url: 'https://www.reddit.com/r/PrintedCircuitBoard/',
-                desc: 'Revisión gratuita de tu esquemático y PCB antes de mandar a fabricar + feedback para portafolio.',
-                isDefault: true
-            }
+            { id: 'dr1', module: 'Módulo 1 · KiCad y Librerías', title: 'DigiKey – Getting Started with KiCad', url: 'https://www.youtube.com/results?search_query=DigiKey+Getting+Started+with+KiCad', desc: 'Entorno, atajos, creación de símbolos, footprints IPC y modelos 3D.' },
+            { id: 'dr2', module: 'Módulo 2 · Esquemático', title: "Phil's Lab – ESP32 / STM32 Hardware Design", url: 'https://www.youtube.com/@PhilsLab', desc: 'Hojas jerárquicas, fuente buck, protecciones (PTC/TVS), reset/boot y keep-out RF.' },
+            { id: 'dr3', module: 'Módulo 3 · Layout 4 Capas', title: 'Robert Feranec / Fedevel', url: 'https://www.youtube.com/@RobertFeranec', desc: 'Stackup de 4 capas, Net Classes, pares diferenciales (USB/RS485) y planos GND.' },
+            { id: 'dr4', module: 'Módulo 4 · DFM / DFA', title: 'JLCPCB – Design Rules & Export Guides', url: 'https://jlcpcb.com/capabilities/pcb-capabilities', desc: 'Reglas de diseño, piezas Basic vs Extended y exportación de Gerber/BOM/CPL.' },
+            { id: 'dr5', module: 'Módulo 5 · Firmware Bring-up', title: 'PlatformIO & Espressif Docs', url: 'https://docs.platformio.org/', desc: 'Código mínimo en C para probar fuente, LEDs, E/S y comunicación RS485.' },
+            { id: 'dr6', module: 'Módulo 6 · Portafolio y Revisión', title: 'r/PrintedCircuitBoard (Reddit)', url: 'https://www.reddit.com/r/PrintedCircuitBoard/', desc: 'Revisión gratuita de tu esquemático y layout antes de mandar a fabricar.' }
         ];
 
-        // ==========================================
-        // PLAN DE EJECUCIÓN SEMANA A SEMANA (10 SEM)
-        // ==========================================
-        const WEEKLY_PLAN = [
-            {
-                id: 'w1',
-                week: 'Semana 1',
-                module: 'Módulo 1',
-                hours: '~12 h',
-                goal: 'Instalar/configurar KiCad 8/9, practicar atajos y listar los componentes exactos del proyecto (ESP32-WROOM, regulador buck, USB-C, RS485, protecciones) verificando stock en LCSC.',
-                critical: false
-            },
-            {
-                id: 'w2',
-                week: 'Semana 2',
-                module: 'Módulo 1 + 2',
-                hours: '~15 h',
-                goal: 'Crear símbolos, footprints IPC y vincular modelos 3D faltantes. Arrancar el esquemático jerárquico (hoja de Fuente y Protecciones).',
-                critical: false
-            },
-            {
-                id: 'w3',
-                week: 'Semana 3',
-                module: 'Módulo 2',
-                hours: '~15 h',
-                goal: 'Terminar el esquemático (ESP32-WROOM, USB-UART y RS485/borneras), documentar valores/números de parte y dejar el ERC sin errores.',
-                critical: false
-            },
-            {
-                id: 'w4',
-                week: 'Semana 4',
-                module: 'Módulo 3',
-                hours: '~18 h',
-                goal: 'Definir Net Classes y stackup de 4 capas (Señal / GND / Alimentación / Señal), importar contorno .dxf, hacer placement y arrancar enrutamiento crítico (USB, RS485, fuente y keep-out RF).',
-                critical: false
-            },
-            {
-                id: 'w5',
-                week: 'Semana 5',
-                module: 'Módulo 3',
-                hours: '~17 h',
-                goal: 'Terminar todo el enrutamiento, planos de masa continuos, thermal vias, exportar .step para chequear colisiones y dejar el DRC en cero. (Opcional: subir capturas a r/PrintedCircuitBoard).',
-                critical: false
-            },
-            {
-                id: 'w6',
-                week: 'Semana 6',
-                module: 'Módulo 4',
-                hours: '~15 h',
-                goal: 'Adaptar reglas a JLCPCB, generar y revisar Gerber, Drill, BOM y CPL, corregir rotaciones y mandar a fabricar la placa real.',
-                critical: true
-            },
-            {
-                id: 'w7',
-                week: 'Semana 7',
-                module: 'Módulo 5',
-                hours: '~15 h',
-                goal: 'Mientras viaja la placa: armar el proyecto en PlatformIO (C) con el código base de prueba (LED de estado, lectura de E/S, UART y transceptor RS485).',
-                critical: false
-            },
-            {
-                id: 'w8',
-                week: 'Semana 8',
-                module: 'Módulo 5 + 6',
-                hours: '~15 h',
-                goal: 'Seguir con el firmware y adelantar la estructura del repositorio de GitHub (README.md, diagrama de bloques, esquemático en PDF y renders 3D).',
-                critical: false
-            },
-            {
-                id: 'w9',
-                week: 'Semana 9',
-                module: 'Módulo 5',
-                hours: '~15 h',
-                goal: 'Al recibir la placa: inspección visual, medir tensiones, flashear el firmware de bring-up, validar todo y sacar fotos/video corto andando.',
-                critical: false
-            },
-            {
-                id: 'w10',
-                week: 'Semana 10',
-                module: 'Módulo 6',
-                hours: '~13 h',
-                goal: 'Subir fotos/video al README.md de GitHub, crear perfiles en Upwork / Workana / Fiverr, publicar los 3 servicios y armar tabla base de cotización.',
-                critical: false
-            }
-        ];
-
+        // ==================== ESTADO Y PERSISTENCIA ====================
         const STORAGE_KEY = 'kicad_freelance_plan_v1';
-
         let state = {
-            checked: {},       // { taskId: true/false }
-            completedWeeks: {},// { w1: true/false }
-            collapsed: {},     // { moduleId: true/false }
-            notes: { b3: '', b4: '', b5: '' },
-            customTasks: [],   // [{ id, text, done }]
-            resources: null    // null -> cargar DEFAULT_RESOURCES
+            checked: {},
+            collapsed: {},
+            completedWeeks: {},
+            customTasks: [],
+            customResources: [],
+            hiddenDefaultResources: [],
+            notes: ''
         };
 
-        // Cargar estado desde localStorage
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    state = {
-                        checked: parsed.checked || {},
-                        completedWeeks: parsed.completedWeeks || {},
-                        collapsed: parsed.collapsed || {},
-                        notes: { b3: '', b4: '', b5: '', ...(parsed.notes || {}) },
-                        customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : [],
-                        resources: Array.isArray(parsed.resources) ? parsed.resources : [...DEFAULT_RESOURCES]
-                    };
-                } else {
-                    state.resources = [...DEFAULT_RESOURCES];
-                }
-            } catch (e) {
-                console.error('Error cargando localStorage:', e);
-                state.resources = [...DEFAULT_RESOURCES];
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                state = {
+                    ...state,
+                    ...parsed,
+                    checked: parsed.checked || {},
+                    collapsed: parsed.collapsed || {},
+                    completedWeeks: parsed.completedWeeks || {},
+                    customTasks: Array.isArray(parsed.customTasks) ? parsed.customTasks : [],
+                    customResources: Array.isArray(parsed.customResources) ? parsed.customResources : [],
+                    hiddenDefaultResources: Array.isArray(parsed.hiddenDefaultResources) ? parsed.hiddenDefaultResources : [],
+                    notes: typeof parsed.notes === 'string' ? parsed.notes : ''
+                };
+            } catch (err) {
+                console.warn('No se pudo cargar localStorage:', err);
             }
         }
 
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                console.error('Error guardando localStorage:', e);
+            } catch (err) {
+                console.warn('No se pudo guardar localStorage:', err);
             }
-        }
-
-        // Navegación entre pestañas
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
-            document.getElementById('view-' + tabName).classList.remove('hidden');
-
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
-                btn.classList.add('text-slate-400', 'hover:text-white');
-            });
-            const active = document.getElementById('tab-' + tabName);
-            active.classList.remove('text-slate-400', 'hover:text-white');
-            active.classList.add('bg-emerald-500/15', 'text-emerald-400', 'border', 'border-emerald-500/30');
-        }
-
-        // Renderizar las 10 semanas del Plan de Ejecución
-        function renderWeeks() {
-            const grid = document.getElementById('weeks-grid');
-            if (!grid) return;
-            grid.innerHTML = '';
-
-            let doneCount = 0;
-            WEEKLY_PLAN.forEach(item => {
-                const isDone = !!state.completedWeeks[item.id];
-                if (isDone) doneCount++;
-
-                const card = document.createElement('div');
-                let borderClasses = 'border-pcb-700/80 hover:border-emerald-500/40';
-                let bgClasses = 'bg-pcb-900/90';
-
-                if (isDone) {
-                    borderClasses = 'border-emerald-500/50';
-                    bgClasses = 'bg-emerald-950/20';
-                } else if (item.critical) {
-                    borderClasses = 'border-amber-500/60 hover:border-amber-400';
-                    bgClasses = 'bg-gradient-to-br from-amber-950/25 via-pcb-900 to-pcb-900';
-                }
-
-                card.className = `rounded-2xl ${bgClasses} border ${borderClasses} p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all`;
-
-                const weekBadgeClass = item.critical
-                    ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
-                    : isDone
-                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                        : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-
-                card.innerHTML = `
-                    <div class="space-y-2.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full border ${weekBadgeClass}">${item.week}</span>
-                                <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">${item.module}</span>
-                                ${item.critical ? `<span class="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500 text-pcb-950 font-bold"><i data-lucide="flame" class="w-3 h-3"></i> Hito crítico: Pedido real en JLCPCB</span>` : ''}
-                            </div>
-                            <span class="text-[11px] font-mono text-slate-400">${item.hours}</span>
-                        </div>
-                        <p class="text-xs sm:text-sm leading-relaxed ${isDone ? 'text-slate-400 line-through' : 'text-slate-200'}">${item.goal}</p>
-                    </div>
-                    <div class="flex items-center justify-end pt-1 border-t border-pcb-700/50">
-                        <button type="button" onclick="toggleWeek('${item.id}')" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition-colors ${isDone ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/25' : 'bg-pcb-800 text-slate-300 border-pcb-700 hover:text-white hover:border-emerald-500/40'}">
-                            <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-3.5 h-3.5"></i>
-                            <span>${isDone ? 'Semana completada' : 'Marcar como completada'}</span>
-                        </button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-
-            const badge = document.getElementById('weeks-summary-badge');
-            if (badge) {
-                badge.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i> ${doneCount} / ${WEEKLY_PLAN.length} semanas completadas`;
-            }
-            lucide.createIcons();
-        }
-
-        function toggleWeek(weekId) {
-            state.completedWeeks[weekId] = !state.completedWeeks[weekId];
-            saveState();
-            renderWeeks();
-        }
-
-        // Renderizar los 6 módulos del Temario
-        function renderModules() {
-            const container = document.getElementById('modules-container');
-            container.innerHTML = '';
-
-            MODULES.forEach(mod => {
-                const total = mod.tasks.length;
-                const done = mod.tasks.filter(t => state.checked[t.id]).length;
-                const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-                const isCollapsed = !!state.collapsed[mod.id];
-
-                const badgeColor = mod.accent === 'amber'
-                    ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                    : mod.accent === 'cyan'
-                        ? 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20'
-                        : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-
-                const card = document.createElement('div');
-                card.className = 'rounded-2xl bg-pcb-900/90 border border-pcb-700/80 overflow-hidden transition-colors';
-
-                card.innerHTML = `
-                    <button type="button" onclick="toggleCollapse('${mod.id}')" class="w-full p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-pcb-800/50 transition-colors">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="shrink-0 w-7 h-7 rounded-lg bg-pcb-800 border border-pcb-700 flex items-center justify-center text-slate-400">
-                                <i data-lucide="${isCollapsed ? 'chevron-right' : 'chevron-down'}" class="w-4 h-4"></i>
-                            </span>
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h3 class="text-sm sm:text-base font-semibold text-white truncate">${mod.title}</h3>
-                                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-full border ${badgeColor}">${mod.weeks}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 pl-10 sm:pl-0 shrink-0">
-                            <span class="text-xs font-mono text-slate-400">${done}/${total}</span>
-                            <div class="w-24 sm:w-32 h-2 bg-pcb-950 rounded-full overflow-hidden border border-pcb-700/60">
-                                <div class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-                            </div>
-                            <span class="text-xs font-mono font-semibold text-emerald-400 w-9 text-right">${pct}%</span>
-                        </div>
-                    </button>
-                    <div class="${isCollapsed ? 'hidden' : 'block'} border-t border-pcb-700/60 px-4 sm:px-5 py-3 space-y-2 bg-pcb-950/30">
-                        ${mod.tasks.map(t => {
-                            const checked = !!state.checked[t.id];
-                            return `
-                                <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-pcb-800/60 cursor-pointer transition-colors">
-                                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${t.id}')" class="task-check mt-0.5 w-4 h-4 rounded border-pcb-600 bg-pcb-950 text-emerald-500 focus:ring-emerald-500 focus:ring-offset-0 accent-emerald-500 cursor-pointer shrink-0">
-                                    <span class="text-sm text-slate-200 leading-snug select-none">${t.text}</span>
-                                </label>
-                            `;
-                        }).join('')}
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-
-            lucide.createIcons();
             updateGlobalProgress();
         }
 
-        function toggleCollapse(modId) {
-            state.collapsed[modId] = !state.collapsed[modId];
-            saveState();
-            renderModules();
-        }
-
-        function toggleTask(taskId) {
-            state.checked[taskId] = !state.checked[taskId];
-            saveState();
-            renderModules();
-        }
-
-        function updateGlobalProgress() {
-            let total = 0;
-            let done = 0;
-            MODULES.forEach(m => {
-                total += m.tasks.length;
-                m.tasks.forEach(t => { if (state.checked[t.id]) done++; });
+        // ==================== NAVEGACIÓN ====================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(el => {
+                el.classList.toggle('hidden', el.id !== `tab-${tabId}`);
             });
-            // Incluir tareas personalizadas en el conteo global
-            total += state.customTasks.length;
-            done += state.customTasks.filter(t => t.done).length;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const active = btn.dataset.tab === tabId;
+                btn.className = active
+                    ? 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-emerald-500/15 border border-emerald-500/40 text-emerald-300'
+                    : 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent text-gray-400 hover:text-white hover:bg-gray-800/70';
+            });
+        }
+
+        // ==================== PROGRESO GLOBAL ====================
+        function updateGlobalProgress() {
+            const allModuleIds = THEORY_MODULES.flatMap(m => m.items.map(i => i.id));
+            const allProjIds = PROJECT_PHASES.flatMap(p => p.items.map(i => i.id));
+            const allWeekIds = WEEKS_DATA.map(w => w.id);
+            const allCustomIds = state.customTasks.map(t => t.id);
+
+            const total = allModuleIds.length + allProjIds.length + allWeekIds.length + allCustomIds.length;
+            let done = 0;
+            allModuleIds.forEach(id => { if (state.checked[id]) done++; });
+            allProjIds.forEach(id => { if (state.checked[id]) done++; });
+            allWeekIds.forEach(id => { if (state.completedWeeks[id]) done++; });
+            state.customTasks.forEach(t => { if (t.done) done++; });
 
             const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-            document.getElementById('global-percent').textContent = pct + '%';
-            document.getElementById('global-count').textContent = `(${done} / ${total} tareas completadas)`;
-            document.getElementById('global-bar').style.width = pct + '%';
-        }
-        // Renderizar tarjetas de recursos (Pestaña 3)
-        function renderResources() {
-            const grid = document.getElementById('resources-grid');
-            grid.innerHTML = '';
+            document.getElementById('global-percent').textContent = `${pct}%`;
+            document.getElementById('global-counts').textContent = `(${done} / ${total} ítems completados)`;
+            document.getElementById('global-progress-bar').style.width = `${pct}%`;
 
-            const items = state.resources || [];
-            if (items.length === 0) {
-                grid.innerHTML = `<div class="md:col-span-2 text-center py-10 text-sm text-slate-500 border border-dashed border-pcb-700 rounded-2xl">No hay recursos cargados. Podés agregar uno abajo o hacer clic en "Restaurar por defecto".</div>`;
+            const weeksDone = allWeekIds.filter(id => state.completedWeeks[id]).length;
+            const wc = document.getElementById('weeks-counter');
+            if (wc) wc.textContent = `${weeksDone} / ${allWeekIds.length} semanas completadas`;
+        }
+
+        // ==================== RENDER: SEMANAS ====================
+        function renderWeeks() {
+            const grid = document.getElementById('weeks-grid');
+            grid.innerHTML = WEEKS_DATA.map(w => {
+                const done = !!state.completedWeeks[w.id];
+                const borderClass = done
+                    ? 'border-emerald-500/40 bg-emerald-950/15'
+                    : w.critical
+                        ? 'border-amber-500/40 bg-amber-950/10'
+                        : 'border-gray-800 bg-[#0d1318]/90';
+                return `
+                <button onclick="toggleWeek('${w.id}')" class="text-left rounded-xl border ${borderClass} p-4 transition hover:border-emerald-500/50 flex items-start gap-3.5 group">
+                    <div class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${done ? 'bg-emerald-500 border-emerald-500 text-gray-950' : 'border-gray-600 group-hover:border-emerald-400'}">
+                        ${done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-mono font-semibold text-emerald-400">SEM ${w.num}</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-gray-800 text-gray-300">${w.mod}</span>
+                                ${w.critical ? '<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">HITO</span>' : ''}
+                            </div>
+                            <span class="text-[11px] font-mono text-gray-500">${w.hours}</span>
+                        </div>
+                        <h3 class="text-sm font-semibold ${done ? 'text-emerald-200 line-through opacity-80' : 'text-white'}">${w.title}</h3>
+                        <p class="text-xs text-gray-400 mt-1 leading-relaxed">${w.goal}</p>
+                    </div>
+                </button>`;
+            }).join('');
+            updateGlobalProgress();
+        }
+
+        function toggleWeek(id) {
+            state.completedWeeks[id] = !state.completedWeeks[id];
+            saveState();
+            renderWeeks();
+        }
+
+        // ==================== RENDER: ACORDEONES (TEORÍA Y PROYECTO) ====================
+        function buildAccordionHTML(group) {
+            const isCollapsed = !!state.collapsed[group.id];
+            const doneCount = group.items.filter(i => state.checked[i.id]).length;
+            const totalCount = group.items.length;
+            const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+            return `
+            <div class="rounded-2xl border border-gray-800 bg-[#0d1318]/90 overflow-hidden transition">
+                <button onclick="toggleAccordion('${group.id}')" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-gray-800/30 transition">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${group.tag}</span>
+                            <span class="text-[11px] font-mono text-gray-400">${doneCount}/${totalCount} · ${pct}%</span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-semibold text-white">${group.title}</h3>
+                        <p class="text-xs text-gray-400 mt-0.5">${group.summary}</p>
+                    </div>
+                    <svg id="acc-chevron-${group.id}" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200 ${isCollapsed ? '' : 'rotate-180'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                <div id="acc-content-${group.id}" class="border-t border-gray-800/80 px-5 py-3.5 space-y-2 ${isCollapsed ? 'hidden' : ''}">
+                    ${group.items.map(item => {
+                        const checked = !!state.checked[item.id];
+                        return `
+                        <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-800/40 cursor-pointer transition">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-0.5 w-4 h-4 rounded border-gray-600 bg-gray-900 text-emerald-500 focus:ring-emerald-500/40 accent-emerald-500 cursor-pointer">
+                            <span class="text-xs sm:text-sm leading-relaxed ${checked ? 'text-gray-500 line-through' : 'text-gray-200'}">${item.text}</span>
+                        </label>`;
+                    }).join('')}
+                </div>
+            </div>`;
+        }
+
+        function renderModules() {
+            document.getElementById('modules-container').innerHTML = THEORY_MODULES.map(buildAccordionHTML).join('');
+        }
+
+        function renderProjectPhases() {
+            document.getElementById('project-container').innerHTML = PROJECT_PHASES.map(buildAccordionHTML).join('');
+        }
+
+        function toggleAccordion(id) {
+            state.collapsed[id] = !state.collapsed[id];
+            saveState();
+            const content = document.getElementById(`acc-content-${id}`);
+            const chevron = document.getElementById(`acc-chevron-${id}`);
+            if (content) content.classList.toggle('hidden', !!state.collapsed[id]);
+            if (chevron) chevron.classList.toggle('rotate-180', !state.collapsed[id]);
+        }
+
+        function expandAll(type, expand) {
+            const list = type === 'module' ? THEORY_MODULES : PROJECT_PHASES;
+            list.forEach(g => { state.collapsed[g.id] = !expand; });
+            saveState();
+            if (type === 'module') renderModules();
+            else renderProjectPhases();
+        }
+
+        function toggleCheck(id) {
+            state.checked[id] = !state.checked[id];
+            saveState();
+            renderModules();
+            renderProjectPhases();
+        }
+
+        // ==================== RENDER: RECURSOS ====================
+        function renderResources() {
+            const defaults = DEFAULT_RESOURCES.filter(r => !state.hiddenDefaultResources.includes(r.id));
+            const all = [...defaults, ...state.customResources];
+            const grid = document.getElementById('resources-grid');
+
+            if (all.length === 0) {
+                grid.innerHTML = `<p class="text-sm text-gray-500 col-span-full">No hay recursos visibles. Podés restaurar los predeterminados o agregar uno propio abajo.</p>`;
                 return;
             }
 
-            items.forEach(res => {
-                const card = document.createElement('div');
-                card.className = 'rounded-2xl bg-pcb-900/90 border border-pcb-700/80 hover:border-emerald-500/40 p-5 flex flex-col justify-between gap-4 transition-colors';
-                card.innerHTML = `
-                    <div class="space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <span class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">${escapeHtml(res.module)}</span>
-                            <button onclick="deleteResource('${res.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" title="Eliminar recurso">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+            grid.innerHTML = all.map(r => {
+                const isCustom = r.id.startsWith('cr_');
+                return `
+                <div class="rounded-2xl border border-gray-800 bg-[#0d1318]/90 p-5 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${r.module || 'Recurso'}</span>
+                            <button onclick="deleteResource('${r.id}', ${isCustom})" class="text-xs text-gray-500 hover:text-red-400 transition" title="Quitar">✕</button>
                         </div>
-                        <h3 class="text-sm sm:text-base font-semibold text-white leading-snug">${escapeHtml(res.title)}</h3>
-                        ${res.desc ? `<p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(res.desc)}</p>` : ''}
+                        <h3 class="text-sm font-semibold text-white">${r.title}</h3>
+                        ${r.desc ? `<p class="text-xs text-gray-400 mt-1 leading-relaxed">${r.desc}</p>` : ''}
                     </div>
-                    <a href="${escapeHtml(res.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-pcb-800 hover:bg-emerald-500/15 text-emerald-400 border border-pcb-700 hover:border-emerald-500/40 text-xs sm:text-sm font-medium transition-colors">
-                        <span>Abrir enlace</span>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition w-fit">
+                        Abrir recurso
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                     </a>
-                `;
-                grid.appendChild(card);
-            });
-            lucide.createIcons();
+                </div>`;
+            }).join('');
         }
 
-        function deleteResource(id) {
-            state.resources = (state.resources || []).filter(r => r.id !== id);
-            saveState();
-            renderResources();
-        }
-
-        function resetResourcesToDefault() {
-            state.resources = [...DEFAULT_RESOURCES];
-            saveState();
-            renderResources();
-        }
-
-        document.getElementById('custom-resource-form').addEventListener('submit', e => {
+        function addCustomResource(e) {
             e.preventDefault();
-            const titleEl = document.getElementById('res-title');
-            const urlEl = document.getElementById('res-url');
-            const modEl = document.getElementById('res-module');
-            const descEl = document.getElementById('res-desc');
-
-            const title = titleEl.value.trim();
-            const url = urlEl.value.trim();
+            const title = document.getElementById('res-title').value.trim();
+            const module = document.getElementById('res-module').value.trim() || 'Propio';
+            const url = document.getElementById('res-url').value.trim();
+            const desc = document.getElementById('res-desc').value.trim();
             if (!title || !url) return;
-
-            state.resources.push({
-                id: 'res_' + Date.now(),
-                module: modEl.value,
-                title,
-                url,
-                desc: descEl.value.trim(),
-                isDefault: false
-            });
-            titleEl.value = '';
-            urlEl.value = '';
-            descEl.value = '';
+            state.customResources.push({ id: 'cr_' + Date.now(), title, module, url, desc });
             saveState();
             renderResources();
-        });
+            e.target.reset();
+        }
 
-        // Modal de reinicio
+        function deleteResource(id, isCustom) {
+            if (isCustom) {
+                state.customResources = state.customResources.filter(r => r.id !== id);
+            } else {
+                state.hiddenDefaultResources.push(id);
+            }
+            saveState();
+            renderResources();
+        }
+
+        function restoreDefaultResources() {
+            state.hiddenDefaultResources = [];
+            saveState();
+            renderResources();
+        }
+
+        // ==================== NOTAS Y TAREAS PROPIAS ====================
+        function initNotes() {
+            const area = document.getElementById('notes-area');
+            const status = document.getElementById('notes-status');
+            area.value = state.notes || '';
+            let timer = null;
+            area.addEventListener('input', () => {
+                status.textContent = 'Guardando...';
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    state.notes = area.value;
+                    saveState();
+                    status.textContent = 'Guardado ✓';
+                }, 300);
+            });
+        }
+
+        function renderCustomTasks() {
+            const list = document.getElementById('custom-tasks-list');
+            if (state.customTasks.length === 0) {
+                list.innerHTML = `<p class="text-xs text-gray-500">Todavía no agregaste tareas propias.</p>`;
+                return;
+            }
+            list.innerHTML = state.customTasks.map(t => `
+                <div class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-gray-900/60 border border-gray-800">
+                    <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCustomTask('${t.id}')" class="w-4 h-4 rounded accent-emerald-500 cursor-pointer">
+                        <span class="text-xs sm:text-sm truncate ${t.done ? 'text-gray-500 line-through' : 'text-gray-200'}">${t.text}</span>
+                    </label>
+                    <button onclick="deleteCustomTask('${t.id}')" class="text-xs text-gray-500 hover:text-red-400 px-1 transition">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function addCustomTask(e) {
+            e.preventDefault();
+            const input = document.getElementById('custom-task-input');
+            const text = input.value.trim();
+            if (!text) return;
+            state.customTasks.push({ id: 'ct_' + Date.now(), text, done: false });
+            input.value = '';
+            saveState();
+            renderCustomTasks();
+        }
+
+        function toggleCustomTask(id) {
+            const task = state.customTasks.find(t => t.id === id);
+            if (task) task.done = !task.done;
+            saveState();
+            renderCustomTasks();
+        }
+
+        function deleteCustomTask(id) {
+            state.customTasks = state.customTasks.filter(t => t.id !== id);
+            saveState();
+            renderCustomTasks();
+        }
+
+        // ==================== MODAL DE REINICIO ====================
         function openResetModal() {
-            const modal = document.getElementById('reset-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+            const m = document.getElementById('reset-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
         }
         function closeResetModal() {
-            const modal = document.getElementById('reset-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
+            const m = document.getElementById('reset-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
         }
         function confirmReset() {
-            state.checked = {};
-            state.completedWeeks = {};
-            state.customTasks = [];
-            saveState();
+            localStorage.removeItem(STORAGE_KEY);
+            state = { checked: {}, collapsed: {}, completedWeeks: {}, customTasks: [], customResources: [], hiddenDefaultResources: [], notes: '' };
+            closeResetModal();
             renderWeeks();
             renderModules();
+            renderProjectPhases();
+            renderResources();
+            document.getElementById('notes-area').value = '';
             renderCustomTasks();
-            closeResetModal();
+            updateGlobalProgress();
         }
 
-        // Inicialización
+        // ==================== INICIALIZACIÓN ====================
         loadState();
         switchTab('dashboard');
         renderWeeks();
         renderModules();
+        renderProjectPhases();
         renderResources();
         initNotes();
         renderCustomTasks();
