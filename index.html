@@ -60,11 +60,17 @@
                 <button data-tab="modules" onclick="switchTab('modules')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
                     Módulos (Teoría)
                 </button>
+                <button data-tab="theory" onclick="switchTab('theory')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
+                    Teoría base
+                </button>
                 <button data-tab="project" onclick="switchTab('project')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
                     Proyecto
                 </button>
                 <button data-tab="resources" onclick="switchTab('resources')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
                     Recursos
+                </button>
+                <button data-tab="guide" onclick="switchTab('guide')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
+                    Guía de lanzamiento
                 </button>
                 <button data-tab="sessions" onclick="switchTab('sessions')" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all border border-transparent">
                     Sesiones
@@ -255,6 +261,22 @@
         </section>
 
         <!-- ==================== PESTAÑA 4: RECURSOS ==================== -->
+        <section id="tab-theory" class="tab-panel hidden space-y-5">
+            <div>
+                <h2 class="text-lg font-bold text-white">Teoría base</h2>
+                <p class="text-xs text-gray-400 mt-1">Lo visto hasta ahora, ordenado por tema. Se actualiza en <span class="font-mono">contenido.js</span>.</p>
+            </div>
+            <div id="theory-container" class="flex flex-col gap-3"></div>
+        </section>
+
+        <section id="tab-guide" class="tab-panel hidden space-y-5">
+            <div>
+                <h2 class="text-lg font-bold text-white">Guía de lanzamiento de una placa</h2>
+                <p class="text-xs text-gray-400 mt-1">Checklist de principio a fin. Las etapas marcadas como esqueleto se completan al llegar a ellas.</p>
+            </div>
+            <div id="guide-container" class="flex flex-col gap-3"></div>
+        </section>
+
         <section id="tab-resources" class="tab-panel hidden space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
@@ -386,6 +408,7 @@
         </div>
     </div>
 
+    <script src="contenido.js"></script>
     <script>
         // ==================== DATOS DEL PLAN ====================
         const WEEKS_DATA = [
@@ -734,6 +757,60 @@
             renderProjectPhases();
         }
 
+        // ==================== RENDER: TEORÍA BASE Y GUÍA ====================
+        const TB = (typeof THEORY_BASE !== 'undefined') ? THEORY_BASE : [];
+        const LG = (typeof LAUNCH_GUIDE !== 'undefined') ? LAUNCH_GUIDE : [];
+
+        function buildContentHTML(group) {
+            const isCollapsed = !!state.collapsed[group.id];
+            let body = '';
+            if (group.blocks) {
+                body = group.blocks.map(b => `
+                    <div class="py-2">
+                        <h4 class="text-xs font-semibold uppercase tracking-wide text-emerald-400/90 mb-1.5">${b.h}</h4>
+                        <ul class="space-y-1.5 list-disc pl-5 marker:text-emerald-500/60">
+                            ${b.items.map(t => `<li class="text-xs sm:text-sm leading-relaxed text-gray-200">${t}</li>`).join('')}
+                        </ul>
+                    </div>`).join('');
+            } else {
+                body = group.items.map(item => {
+                    const checked = !!state.checked[item.id];
+                    return `
+                    <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-gray-800/40 cursor-pointer transition">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleGuideCheck('${item.id}')" class="mt-0.5 w-4 h-4 rounded border-gray-600 bg-gray-900 accent-emerald-500 cursor-pointer">
+                        <span class="text-xs sm:text-sm leading-relaxed ${checked ? 'text-gray-500 line-through' : 'text-gray-200'}">${item.text}</span>
+                    </label>`;
+                }).join('');
+            }
+            return `
+            <div class="rounded-2xl border border-gray-800 bg-[#0d1318]/90 overflow-hidden">
+                <button onclick="toggleAccordion('${group.id}')" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-gray-800/30 transition">
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${group.tag}</span>
+                        <h3 class="text-sm sm:text-base font-semibold text-white mt-1">${group.title}</h3>
+                        <p class="text-xs text-gray-400 mt-0.5">${group.summary}</p>
+                    </div>
+                    <svg id="acc-chevron-${group.id}" class="w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200 ${isCollapsed ? '' : 'rotate-180'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+                <div id="acc-content-${group.id}" class="border-t border-gray-800/80 px-5 py-3.5 ${isCollapsed ? 'hidden' : ''}">${body}</div>
+            </div>`;
+        }
+
+        function renderTheoryBase() {
+            document.getElementById('theory-container').innerHTML = TB.map(buildContentHTML).join('');
+        }
+        function renderGuide() {
+            document.getElementById('guide-container').innerHTML = LG.map(buildContentHTML).join('');
+        }
+        function toggleGuideCheck(id) {
+            state.checked[id] = !state.checked[id];
+            saveState();
+            renderGuide();
+        }
+        function initContentCollapsed() {
+            [...TB, ...LG].forEach(g => { if (state.collapsed[g.id] === undefined) state.collapsed[g.id] = true; });
+        }
+
         // ==================== RENDER: RECURSOS ====================
         function renderResources() {
             const defaults = DEFAULT_RESOURCES.filter(r => !state.hiddenDefaultResources.includes(r.id));
@@ -951,6 +1028,9 @@
             renderWeeks();
             renderModules();
             renderProjectPhases();
+            initContentCollapsed();
+            renderTheoryBase();
+            renderGuide();
             renderResources();
             renderSessions();
             document.getElementById('notes-area').value = '';
@@ -964,6 +1044,9 @@
         renderWeeks();
         renderModules();
         renderProjectPhases();
+        initContentCollapsed();
+        renderTheoryBase();
+        renderGuide();
         renderResources();
         const sd = document.getElementById('session-date');
         if (sd) sd.value = new Date().toISOString().split('T')[0];
